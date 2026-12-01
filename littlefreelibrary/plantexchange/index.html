@@ -59,6 +59,72 @@
             text-decoration: none;
             font-weight: bold;
         }
+        .hero-photo {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+        .hero-caption {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0;
+        }
+        .plant-entry {
+            margin-bottom: 24px;
+        }
+        .plant-photo {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .propagation-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .propagation-photos img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .availability-note {
+            background: #f4f8f5;
+            border-left: 3px solid #2c5e3b;
+            padding: 10px 14px;
+            margin: 10px 0 14px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .mother-plants-placeholder {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 8px 0 4px;
+        }
+        @media (max-width: 480px) {
+            .propagation-photos {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -69,6 +135,9 @@
 
     <h1>Welcome to the Neighborhood Plant Library 🌱</h1>
     <p style="text-align: center;"><em>Free cuttings and starter plants grown by a neighbor. Take one, watch it grow, or contribute your own!</em></p>
+
+    <img class="hero-photo" src="images/succulent-03.jpg" alt="Starter succulents and cuttings in nursery pots on a tray, ready for the neighborhood library">
+    <p class="hero-caption">A recent batch of hardy succulents and cuttings prepared for the library box.</p>
 
     <div class="section whatsapp-banner">
         <h2>Join Our Community!</h2>
@@ -107,41 +176,82 @@
     <div class="section">
         <h2>Featured Plants & Care Guides</h2>
 
+        <div class="plant-entry">
         <h3>Jade Plant <small style="font-size: 0.8rem; color: #666;">(Crassula ovata)</small></h3>
+        <img class="plant-photo" src="images/succulent-15.jpg" alt="Small jade plant in a starter pot">
         <ul>
             <li><strong>Light:</strong> Bright light with some direct sun.</li>
             <li><strong>Water:</strong> Water deeply, then let the soil dry out entirely (roughly every 2–3 weeks depending on climate).</li>
             <li><em>Tip:</em> If thick leaves start looking slightly wrinkled, your jade is ready for a drink.</li>
         </ul>
+        </div>
         <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
 
+        <div class="plant-entry">
         <h3>Dark Burgundy Aeonium <small style="font-size: 0.8rem; color: #666;">(Aeonium arboreum 'Zwartkop')</small></h3>
+        <img class="plant-photo" src="images/succulent-10.jpg" alt="Dark burgundy aeonium rosette in bright sun">
         <ul>
             <li><strong>Light:</strong> Bright indirect light to partial sun (protect from harsh, scorching afternoon heat).</li>
             <li><strong>Water:</strong> Water when the top inch of soil feels dry. They enjoy more moisture during active growing season (fall to spring – they go dormant in summer).</li>
             <li><em>Tip:</em> These feature dark, glossy rosettes, though they may fade to green in lower light.</li>
         </ul>
+        </div>
         <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
 
+        <div class="plant-entry">
         <h3>Ghost Plant <small style="font-size: 0.8rem; color: #666;">(Graptopetalum paraguayense)</small></h3>
+        <img class="plant-photo" src="images/succulent-02.jpg" alt="Pale mint ghost plant rosette in a starter pot">
         <ul>
             <li><strong>Light:</strong> Plenty of bright light to bring out their color.</li>
             <li><strong>Water:</strong> Highly drought-tolerant, err on the side of underwatering.</li>
             <li><em>Tip:</em> Handle gently as leaves drop easily, but they are great for propagation (see below).</li>
         </ul>
+        </div>
         <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
 
+        <div class="plant-entry">
         <h3>Hardy Ice Plant <small style="font-size: 0.8rem; color: #666;">(Delosperma cooperi)</small></h3>
+        <div class="availability-note">
+            <strong>At the library right now:</strong> No rooted starters yet—several cuttings are callusing and rooting. Ask in the WhatsApp group when ice plant cuttings are headed to the box.
+        </div>
         <ul>
             <li><strong>Light:</strong> Full sun to partial shade for best blooms.</li>
             <li><strong>Water:</strong> Water moderately when established, allowing soil to dry out between waterings.</li>
             <li><em>Tip:</em> Great for spreading across a sunny garden bed or spilling over container edges. <em>(Note: Avoid the invasive Carpobrotus edulis).</em></li>
         </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Mother Plants in the Garden</h2>
+        <p>The starters in the box come from mature plants growing in neighborhood yards. Photos of those mother plants—how they look in the ground once established—will be added here soon.</p>
+        <p class="mother-plants-placeholder">Garden photos coming soon.</p>
+    </div>
+
+    <div class="section">
+        <h2>In the Library Lately</h2>
+        <p>Selections change as neighbors propagate and swap—here are recent starters and cuttings from the box:</p>
+        <div class="gallery">
+            <img src="images/succulent-01.jpg" alt="Burgundy aeonium starter">
+            <img src="images/succulent-06.jpg" alt="Pale graptosedum rosette">
+            <img src="images/succulent-07.jpg" alt="Jade cutting with red leaf edges">
+            <img src="images/succulent-08.jpg" alt="Hens-and-chicks rosette">
+            <img src="images/succulent-09.jpg" alt="Mixed succulent starters in pots">
+            <img src="images/succulent-11.jpg" alt="Kalanchoe with dusty purple leaves">
+            <img src="images/succulent-12.jpg" alt="Crassula with red-edged leaves">
+            <img src="images/succulent-14.jpg" alt="Bright green stacked crassula">
+            <img src="images/succulent-20.jpg" alt="Propagation tray of assorted succulents">
+        </div>
     </div>
 
     <div class="section">
         <h2>How to Propagate Succulents to Share Back</h2>
         <p>Got extra succulents and want to contribute to the library? Here are two simple ways to propagate them:</p>
+
+        <div class="propagation-photos">
+            <img src="images/succulent-16.jpg" alt="Stem cutting with new growth at the tip">
+            <img src="images/succulent-04.jpg" alt="Leaf propagation with a tiny new plantlet forming">
+        </div>
 
         <h3>1. Stem Cuttings</h3>
         <ul>
