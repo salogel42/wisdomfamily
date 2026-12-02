@@ -96,15 +96,26 @@
             object-fit: cover;
             border-radius: 6px;
         }
-        .propagation-photos {
+        .prop-methods {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin: 16px 0;
+            gap: 20px;
+            margin-top: 16px;
         }
-        .propagation-photos img {
+        .prop-box {
+            background: #fafafa;
+            border: 1px solid #e6ebe7;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .prop-box img {
             width: 100%;
             border-radius: 8px;
+            display: block;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+        .prop-box h3 {
+            margin-top: 0;
         }
         .availability-note {
             background: #f4f8f5;
@@ -133,11 +144,6 @@
         }
         .mature-card strong {
             color: #2c5e3b;
-        }
-        @media (max-width: 480px) {
-            .propagation-photos {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
@@ -285,40 +291,45 @@
     </div>
 
     <div class="section">
-        <h2>How to Propagate Succulents to Share Back</h2>
-        <p>Got extra succulents and want to contribute to the library? Here are two simple ways to propagate them:</p>
+        <h2>Propagation Methods to Share Back</h2>
+        <p>Got extra plants to contribute? The library sees everything from succulent cuttings to herb stems—the method depends on the plant.</p>
 
-        <div class="propagation-photos">
-            <img src="images/succulent-10.jpg" alt="Dark burgundy aeonium rosette on a stem cutting in a starter pot">
-            <img src="images/succulent-04.jpg" alt="Leaf propagation with a tiny new plantlet forming">
+        <div class="prop-methods">
+            <div class="prop-box">
+                <img src="images/succulent-10.jpg" alt="Dark burgundy aeonium rosette on a stem cutting in a starter pot">
+                <h3>Succulent stem cuttings</h3>
+                <ul>
+                    <li><strong>Snip:</strong> Cut a healthy 2 to 4-inch piece from the top or side of a mature plant using clean, sharp shears.</li>
+                    <li><strong>Callus:</strong> Place the cutting in a dry, shaded spot for a few days until the cut end forms a dry, hardened callus (prevents rotting).</li>
+                    <li><strong>Plant &amp; root:</strong> Stick the callused end directly into dry succulent soil. Hold off on watering for a week or two until tiny roots form, then water sparingly.</li>
+                </ul>
+                <p><small><em>Aeoniums rarely root from single leaves, but they propagate easily from stem cuttings like the one above.</em></small></p>
+            </div>
+
+            <div class="prop-box">
+                <img src="images/succulent-04.jpg" alt="Succulent leaf on soil with a tiny new plantlet forming at the base">
+                <h3>Succulent leaf propagation</h3>
+                <ul>
+                    <li><strong>Pluck:</strong> Gently twist a healthy, plump leaf off the stem, making sure it breaks off cleanly right at the base.</li>
+                    <li><strong>Scab over:</strong> Lay leaves flat on a dry paper towel or directly on top of dry soil in a tray out of direct sunlight.</li>
+                    <li><strong>Grow:</strong> Over a few weeks, tiny roots and baby plantlets will sprout from the base. Mist lightly only after roots appear.</li>
+                </ul>
+                <p><small><em>Works well for many echeveria, graptopetalum, and crassula—not for aeoniums.</em></small></p>
+            </div>
+
+            <div class="prop-box">
+                <img src="images/succulent-16.jpg" alt="Fuchsia stem cutting in a starter pot with new leaf growth at the tip">
+                <h3>Water propagation (herbs &amp; soft stems)</h3>
+                <p>For mint, sage, salvia, fuchsia, coleus, and similar plants—root in water first, then pot up.</p>
+                <ul>
+                    <li><strong>Snip:</strong> Take a 4–6&nbsp;inch cutting just below a leaf node, remove lower leaves so nothing sits underwater, and leave a few leaves at the top.</li>
+                    <li><strong>Root in water:</strong> Stand the stem in a clear glass or jar with enough water to cover the nodes. Bright indirect light; refresh the water every few days.</li>
+                    <li><strong>Pot up:</strong> When roots are an inch or so long, plant in moist potting mix and keep slightly shaded until the roots take hold.</li>
+                    <li><strong>Share back:</strong> Label the variety if you know it—especially for mint and salvia.</li>
+                </ul>
+                <p><small><em>Succulent cuttings usually callus and root in dry soil, not water—use the stem-cutting box above for those.</em></small></p>
+            </div>
         </div>
-
-        <h3>1. Stem Cuttings</h3>
-        <ul>
-            <li><strong>Snip:</strong> Cut a healthy 2 to 4-inch piece from the top or side of a mature plant using clean, sharp shears.</li>
-            <li><strong>Callus:</strong> Place the cutting in a dry, shaded spot for a few days until the cut end forms a dry, hardened callus (prevents rotting).</li>
-            <li><strong>Plant & Root:</strong> Stick the callused end directly into dry succulent soil. Hold off on watering for a week or two until tiny roots form, then water sparingly.</li>
-        </ul>
-
-        <h3>2. Leaf Propagation</h3>
-        <ul>
-            <li><strong>Pluck:</strong> Gently twist a healthy, plump leaf off the stem, making sure it breaks off cleanly right at the base.</li>
-            <li><strong>Scab Over:</strong> Lay leaves flat on a dry paper towel or directly on top of dry soil in a tray out of direct sunlight.</li>
-            <li><strong>Grow:</strong> Over a few weeks, tiny roots and baby plantlets will sprout from the base. Mist lightly only after roots appear.</li>
-        </ul>
-        <p><small><em>Note: Not all succulents propagate well from leaves. Aeoniums rarely root from single leaves, but they propagate easily from stem cuttings (see photo above).</em></small></p>
-    </div>
-
-    <div class="section">
-        <h2>Water Propagation for Herbs &amp; Soft-Stemmed Plants</h2>
-        <p>Some neighbors share cuttings that are not succulents—things that root quickly in a jar of water before you pot them up. This works well for many mints, salvias, sages, fuchsia, coleus, and similar soft-stemmed plants.</p>
-        <ul>
-            <li><strong>Snip:</strong> Take a 4–6&nbsp;inch cutting just below a leaf node, remove lower leaves so nothing sits underwater, and leave a few leaves at the top.</li>
-            <li><strong>Root in water:</strong> Stand the stem in a clear glass or jar with enough water to cover the nodes. Bright indirect light; refresh the water every few days.</li>
-            <li><strong>Pot up:</strong> When roots are an inch or so long, plant in moist potting mix and keep slightly shaded until the roots take hold.</li>
-            <li><strong>Share back:</strong> Label the variety if you know it—especially for mint and salvia, where names help the next person.</li>
-        </ul>
-        <p><small><em>Tip: Succulent stem cuttings should usually callus and root in dry soil, not water—use the section above for those.</em></small></p>
     </div>
 
 </body>
