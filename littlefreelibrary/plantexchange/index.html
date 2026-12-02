@@ -114,11 +114,25 @@
             font-size: 0.95rem;
             color: #444;
         }
-        .mother-plants-placeholder {
-            text-align: center;
-            color: #666;
-            font-style: italic;
-            padding: 8px 0 4px;
+        .mother-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 16px;
+        }
+        .mother-card img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        }
+        .mother-card figcaption {
+            margin-top: 8px;
+            font-size: 0.92rem;
+            color: #555;
+            line-height: 1.45;
+        }
+        .mother-card strong {
+            color: #2c5e3b;
         }
         @media (max-width: 480px) {
             .propagation-photos {
@@ -214,6 +228,7 @@
         <div class="availability-note">
             <strong>At the library right now:</strong> No rooted starters yet—several cuttings are callusing and rooting. Ask in the WhatsApp group when ice plant cuttings are headed to the box.
         </div>
+        <img class="plant-photo" src="images/mother-ice-plant.jpg" alt="Established ice plant in a rock garden with magenta flowers">
         <ul>
             <li><strong>Light:</strong> Full sun to partial shade for best blooms.</li>
             <li><strong>Water:</strong> Water moderately when established, allowing soil to dry out between waterings.</li>
@@ -224,8 +239,33 @@
 
     <div class="section">
         <h2>Mother Plants in the Garden</h2>
-        <p>The starters in the box come from mature plants growing in neighborhood yards. Photos of those mother plants—how they look in the ground once established—will be added here soon.</p>
-        <p class="mother-plants-placeholder">Garden photos coming soon.</p>
+        <p>The starters in the box come from mature plants in neighborhood gardens. Here is how some of them look once established in the ground (photos from the Dec&nbsp;1 snapshot album).</p>
+        <div class="mother-grid">
+            <figure class="mother-card">
+                <img src="images/mother-jade-plant.jpg" alt="Mature jade plant with golden, sun-stressed leaves in a pebble garden">
+                <figcaption><strong>Jade plant</strong> — branched, woody stems and thick leaves that flush yellow and red in sun.</figcaption>
+            </figure>
+            <figure class="mother-card">
+                <img src="images/mother-aeonium.jpg" alt="Burgundy aeonium rosette growing outdoors beside other succulents">
+                <figcaption><strong>Dark burgundy aeonium</strong> — large rosettes at the base of a sunny rock bed.</figcaption>
+            </figure>
+            <figure class="mother-card">
+                <img src="images/mother-ghost-plant.jpg" alt="Ghost plant spreading across soil with many rosettes on woody stems">
+                <figcaption><strong>Ghost plant</strong> — spreads into a mat of powdery rosettes on tan stems.</figcaption>
+            </figure>
+            <figure class="mother-card">
+                <img src="images/mother-ice-plant.jpg" alt="Ice plant mat with bright pink flowers in a decorative rock garden">
+                <figcaption><strong>Hardy ice plant</strong> — low mat of green fingers and magenta daisy blooms in summer.</figcaption>
+            </figure>
+            <figure class="mother-card">
+                <img src="images/mother-garden-rosettes.jpg" alt="Cluster of orange-tipped graptosedum rosettes among garden rocks">
+                <figcaption><strong>More garden rosettes</strong> — sun-stressed color on a hardy groundcover hybrid.</figcaption>
+            </figure>
+            <figure class="mother-card">
+                <img src="images/mother-garden-spread.jpg" alt="Trailing succulent stems with rosettes weaving between landscape rocks">
+                <figcaption><strong>In the landscape</strong> — woody stems and rosettes filling space between stones.</figcaption>
+            </figure>
+        </div>
     </div>
 
     <div class="section">
