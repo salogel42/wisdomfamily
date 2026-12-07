@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neighborhood 3D Printing — Wisdom Family</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fdfbf7;
+        }
+        h1, h2, h3 {
+            color: #2d4a6f;
+        }
+        h1 {
+            text-align: center;
+        }
+        .section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #128C7E;
+        }
+        .btn-secondary {
+            background-color: #2d4a6f;
+        }
+        .btn-secondary:hover {
+            background-color: #1e3550;
+        }
+        .back-link {
+            margin-bottom: 20px;
+        }
+        .back-link a {
+            color: #2d4a6f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .request-banner {
+            background-color: #e8f0fa;
+            border: 1px solid #c5d8f0;
+            text-align: center;
+        }
+        .policy-box {
+            background: #fff8e6;
+            border: 2px solid #e6c84a;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-top: 12px;
+        }
+        .policy-box h3 {
+            margin-top: 0;
+            color: #7a5c00;
+        }
+        .hero-photo {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+        .hero-caption {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .creator-card {
+            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .creator-card h3 {
+            margin-top: 0;
+        }
+        .creator-card a {
+            color: #2d4a6f;
+            font-weight: bold;
+        }
+        .album-note {
+            background: #f4f6f8;
+            border-left: 3px solid #2d4a6f;
+            padding: 10px 14px;
+            margin: 12px 0 16px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            padding-left: 1.5em;
+            position: relative;
+        }
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2d4a6f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-link">
+        <a href="/littlefreelibrary/">← Back to Little Free Library</a>
+    </div>
+
+    <h1>Neighborhood 3D Printing 🖨️</h1>
+    <p style="text-align: center;"><em>Custom prints from a neighbor with a Bambu Lab printer — figures, trinkets, organizers, and more.</em></p>
+
+    <img class="hero-photo" src="images/placeholder-01.svg" alt="Placeholder for a photo of a finished 3D print">
+    <p class="hero-caption">Example prints from Sarah’s gallery — real photos coming soon (see note below).</p>
+
+    <div class="section request-banner">
+        <h2>Request a Print</h2>
+        <p>The easiest way to get started is to message Sarah in the neighborhood WhatsApp group. Include what you want printed and any links or files you already have.</p>
+        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener">Open WhatsApp Group</a>
+        <p style="margin-top: 16px; font-size: 0.95rem; color: #555;">Prefer email? Contact Sarah directly with the subject <strong>3D print request</strong> and the details below.</p>
+    </div>
+
+    <div class="section">
+        <h2>What to Send With Your Request</h2>
+        <ul class="checklist">
+            <li>MakerWorld, Thingiverse, or other model link — or your <strong>.3mf / .stl</strong> file</li>
+            <li>Color and material preferences (if you care)</li>
+            <li>Quantity and approximate size</li>
+            <li>If you sliced it in <strong>Bambu Studio</strong>, your profile or a note about the settings you used (helps match your expectations)</li>
+        </ul>
+        <p><small>Pricing depends on size, material, and print time — Sarah will reply with a quote before printing.</small></p>
+    </div>
+
+    <div class="section">
+        <h2>Featured MakerWorld Creators</h2>
+        <p>Sarah has Patreon access to offer prints from these talented designers. Models stay theirs — we print, you enjoy, and they get proper credit.</p>
+
+        <div class="creator-card">
+            <h3>Toddy’s Trinkets</h3>
+            <p>Playful figures, fidgets, and display pieces with lots of personality.</p>
+            <p><a href="https://makerworld.com/en/@ToddysTrinkets" target="_blank" rel="noopener">makerworld.com/en/@ToddysTrinkets</a></p>
+        </div>
+
+        <div class="creator-card">
+            <h3>horseman3000</h3>
+            <p>Detailed models and creative builds — browse the catalog for ideas.</p>
+            <p><a href="https://makerworld.com/en/@horseman3000" target="_blank" rel="noopener">makerworld.com/en/@horseman3000</a></p>
+        </div>
+
+        <p><small>Found something on their pages? Send the model link in your request.</small></p>
+    </div>
+
+    <div class="section">
+        <h2>Your Own Models Welcome</h2>
+        <p>Already have a file or found a model elsewhere? Sarah can usually print it. She can also help <strong>design</strong> something from scratch or tweak an existing idea — design work is quoted separately from the print itself; just ask when you reach out.</p>
+    </div>
+
+    <div class="section">
+        <h2>If You Provide the Model</h2>
+        <p>When you bring your own file (or settings from Bambu Studio), here is how Sarah handles prints:</p>
+
+        <div class="policy-box">
+            <h3>Customer-provided model policy</h3>
+            <ul>
+                <li><strong>Your settings first:</strong> Sarah will try printing with the same settings you used in Bambu Studio when you share them.</li>
+                <li><strong>If a print fails</strong> for reasons other than bed adhesion (for example warping, supports failing mid-print, or model issues), you receive <strong>whatever parts printed successfully</strong>. Sarah is happy to help troubleshoot or adjust the model so it prints reliably — that follow-up work is extra and priced separately.</li>
+                <li><strong>Bed adhesion issues</strong> (first layer not sticking, prints popping off the plate) are different: those are often environmental or prep-related. Sarah will work with you fairly — reprinting when it makes sense, or discussing partial credit or a reprint when adhesion was the only problem.</li>
+            </ul>
+            <p><small>Every file is different; Sarah will confirm expectations before she starts a long or expensive run.</small></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Example Prints</h2>
+        <p class="album-note">
+            <strong>More photos:</strong> Full-resolution examples live in Sarah’s
+            <a href="https://photos.google.com/share/AF1QipN06kPfYGlqKE59n1pAeomp-BYkxcIWadZgd5iHRfhJf0Q2m8UU2mFKx2NFgnHTWQ?key=aXNkVTQ3QlFYMktLRlFNbDh1cEtJdElRTHp3VWRB" target="_blank" rel="noopener">Google Photos album</a>.
+            Site thumbnails below are placeholders until those images are added to the repo.
+        </p>
+        <div class="gallery">
+            <img src="images/placeholder-01.svg" alt="Placeholder thumbnail for example print 1">
+            <img src="images/placeholder-02.svg" alt="Placeholder thumbnail for example print 2">
+            <img src="images/placeholder-03.svg" alt="Placeholder thumbnail for example print 3">
+            <img src="images/placeholder-04.svg" alt="Placeholder thumbnail for example print 4">
+            <img src="images/placeholder-05.svg" alt="Placeholder thumbnail for example print 5">
+            <img src="images/placeholder-06.svg" alt="Placeholder thumbnail for example print 6">
+        </div>
+    </div>
+
+    <div class="section" style="text-align: center;">
+        <h2>Ready?</h2>
+        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener">Request via WhatsApp</a>
+    </div>
+
+</body>
+</html>
