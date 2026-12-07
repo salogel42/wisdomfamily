@@ -2,5 +2,5 @@
   <rect width="800" height="800" fill="#ede8e4"/>
   <rect x="80" y="120" width="640" height="480" rx="24" fill="#d4c9c0"/>
   <text x="400" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#6a5a4f">Example print photo</text>
-  <text x="400" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#8a7a6f">Sarah: add image from album</text>
+  <text x="400" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#8a7a6f">Stardust: add image from album</text>
 </svg>
