@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crafted with Wisdom — Neighborhood 3D Printing</title>
+    <link rel="canonical" href="https://wisdomfamily.org/craftedwithwisdom/">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fdfbf7;
+        }
+        h1, h2, h3 {
+            color: #2d4a6f;
+        }
+        h1 {
+            text-align: center;
+        }
+        .section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #128C7E;
+        }
+        .btn-secondary {
+            background-color: #2d4a6f;
+        }
+        .btn-secondary:hover {
+            background-color: #1e3550;
+        }
+        .back-link {
+            margin-bottom: 20px;
+        }
+        .back-link a {
+            color: #2d4a6f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .request-banner {
+            background-color: #e8f0fa;
+            border: 1px solid #c5d8f0;
+            text-align: center;
+        }
+        .policy-box {
+            background: #fff8e6;
+            border: 2px solid #e6c84a;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-top: 12px;
+        }
+        .policy-box h3 {
+            margin-top: 0;
+            color: #7a5c00;
+        }
+        .hero-photo {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+        .hero-caption {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .creator-card {
+            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .creator-card h3 {
+            margin-top: 0;
+        }
+        .creator-card a {
+            color: #2d4a6f;
+            font-weight: bold;
+        }
+        .album-note {
+            background: #f4f6f8;
+            border-left: 3px solid #2d4a6f;
+            padding: 10px 14px;
+            margin: 12px 0 16px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            padding-left: 1.5em;
+            position: relative;
+        }
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2d4a6f;
+            font-weight: bold;
+        }
+        .inventory-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 12px;
+        }
+        .inventory-table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .inventory-table th,
+        .inventory-table td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        .inventory-table th {
+            color: #2d4a6f;
+            font-weight: bold;
+            background: #f4f6f8;
+        }
+        .inventory-table tr:last-child td {
+            border-bottom: none;
+        }
+        .filament-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filament-preview img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            background: #fff;
+        }
+        .filament-preview a {
+            color: #2d4a6f;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .inventory-note {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        .order-form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 4px;
+            color: #2d4a6f;
+        }
+        .order-form input[type="text"],
+        .order-form input[type="email"],
+        .order-form input[type="tel"],
+        .order-form input[type="number"],
+        .order-form input[type="url"],
+        .order-form select,
+        .order-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid #c5d8f0;
+            border-radius: 6px;
+            font: inherit;
+        }
+        .order-form textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+        .order-form .field-hint {
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+        .price-box {
+            background: #e8f0fa;
+            border: 1px solid #c5d8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 16px 0;
+        }
+        .price-box .total {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #2d4a6f;
+        }
+        .price-box .breakdown {
+            font-size: 0.95rem;
+            color: #444;
+            margin-top: 6px;
+        }
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .order-actions button,
+        .order-actions a.btn-form {
+            border: none;
+            cursor: pointer;
+            font: inherit;
+        }
+        .btn-form {
+            display: inline-block;
+            background-color: #2d4a6f;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-form:hover {
+            background-color: #1e3550;
+        }
+        .btn-form-secondary {
+            background-color: #5a6f85;
+        }
+        .btn-form-secondary:hover {
+            background-color: #4a5d70;
+        }
+        .order-status {
+            min-height: 1.4em;
+            font-size: 0.95rem;
+            color: #2c5e3b;
+            margin-top: 10px;
+        }
+        .order-form .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 14px;
+            font-weight: normal;
+        }
+        .order-form .checkbox-row input {
+            width: auto;
+            margin-top: 4px;
+        }
+        #model-url-wrap[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-link">
+        <a href="/littlefreelibrary/">← Back to Little Free Library</a>
+    </div>
+
+    <h1>Crafted with Wisdom 🖨️</h1>
+    <p style="text-align: center;"><em>Custom prints from a neighbor with a Bambu Lab printer — figures, trinkets, organizers, and more.</em></p>
+
+    <img class="hero-photo" src="images/placeholder-01.svg" alt="Placeholder for a photo of a finished 3D print">
+    <p class="hero-caption">Example prints from Stardust’s gallery — real photos coming soon (see note below).</p>
+
+    <div class="section request-banner">
+        <h2>Request a Print</h2>
+        <p>The easiest way to get started is to message Stardust in the neighborhood WhatsApp group. Include what you want printed and any links or files you already have.</p>
+        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Open WhatsApp Group</a>
+        <p style="margin-top: 16px; font-size: 0.95rem; color: #555;">Ordering a <strong>licensed</strong> horseman or Toddy’s print in stock colors? Use the <a href="#licensed-order"><strong>licensed print order form</strong></a> for list prices and a ready-to-send summary.</p>
+        <p style="margin-top: 8px; font-size: 0.95rem; color: #555;">Prefer email for other requests? Contact Stardust Wisdom directly with the subject <strong>3D print request</strong> and the details below.</p>
+    </div>
+
+    <div class="section">
+        <h2>What to Send With Your Request</h2>
+        <ul class="checklist">
+            <li>MakerWorld, Thingiverse, or other model link — or your <strong>.3mf / .stl</strong> file</li>
+            <li>Color and material preferences (if you care)</li>
+            <li>Quantity and approximate size</li>
+            <li>If you sliced it in <strong>Bambu Studio</strong>, your profile or a note about the settings you used (helps match your expectations)</li>
+        </ul>
+        <p><small>Stardust Wisdom will reply with a quote before printing — see <strong>Pricing</strong> below.</small></p>
+    </div>
+
+    <div class="section">
+        <h2>Featured MakerWorld Creators</h2>
+        <p>Stardust has Patreon access to sell prints from these talented designers. Models stay theirs — we print, you enjoy, and they get proper credit.</p>
+
+        <div class="creator-card">
+            <h3>Toddy’s Trinkets</h3>
+            <p>Playful figures, fidgets, and display pieces with lots of personality.</p>
+            <p><a href="https://makerworld.com/en/@ToddysTrinkets" target="_blank" rel="noopener noreferrer">makerworld.com/en/@ToddysTrinkets</a></p>
+        </div>
+
+        <div class="creator-card">
+            <h3>horseman3000</h3>
+            <p>Detailed models and creative builds — browse the catalog for ideas.</p>
+            <p><a href="https://makerworld.com/en/@horseman3000" target="_blank" rel="noopener noreferrer">makerworld.com/en/@horseman3000</a></p>
+        </div>
+
+        <p><small>Found something on their pages? Send the model link in your request.</small></p>
+    </div>
+
+    <div class="section" id="licensed-order">
+        <h2>Order Licensed Prints</h2>
+        <p>Fixed list prices for models Stardust has permission to sell from <strong>horseman3000</strong> and <strong>Toddy’s Trinkets</strong>. Pick a color from <a href="#materials-inventory">materials on hand</a>; totals update as you choose. (Community choir sliding-scale pricing does not apply on this form.)</p>
+
+        <form class="order-form" id="licensed-order-form" action="#" method="get" novalidate>
+            <label for="order-name">Your name</label>
+            <input type="text" id="order-name" name="name" autocomplete="name" required>
+
+            <label for="order-contact">Email or phone</label>
+            <input type="text" id="order-contact" name="contact" autocomplete="email" required placeholder="So Stardust can confirm pickup or delivery">
+
+            <label for="order-model">Model</label>
+            <select id="order-model" name="model" required>
+                <option value="">Choose a model…</option>
+            </select>
+
+            <div id="model-url-wrap" hidden>
+                <label for="order-model-url">MakerWorld model link</label>
+                <input type="url" id="order-model-url" name="modelUrl" placeholder="https://makerworld.com/en/models/…">
+                <p class="field-hint">Paste the exact listing you want. Stardust confirms it is licensed for resale before printing.</p>
+            </div>
+
+            <label for="order-filament">Filament (from current stock)</label>
+            <select id="order-filament" name="filament" required>
+                <option value="">Choose material and color…</option>
+            </select>
+
+            <label for="order-qty">Quantity</label>
+            <input type="number" id="order-qty" name="qty" min="1" max="99" value="1" required>
+
+            <label class="checkbox-row" for="order-supports">
+                <input type="checkbox" id="order-supports" name="supportRemoval">
+                <span>Add support removal and cleanup (+$3 per order)</span>
+            </label>
+
+            <label for="order-notes">Notes <span class="field-hint">(optional)</span></label>
+            <textarea id="order-notes" name="notes" placeholder="Pickup preference, second color for dual prints, etc."></textarea>
+
+            <div class="price-box" aria-live="polite">
+                <div class="total" id="order-total-display">Estimated total: —</div>
+                <div class="breakdown" id="order-price-breakdown">Choose a model and filament to see the breakdown.</div>
+            </div>
+
+            <div class="order-actions">
+                <button type="button" class="btn-form" id="order-copy-btn">Copy order summary</button>
+                <a class="btn-form btn-form-secondary" id="order-email-btn" href="#">Email order to Stardust</a>
+                <a class="btn" id="order-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+            </div>
+            <p class="order-status" id="order-status" role="status"></p>
+            <p class="field-hint">Nothing is sent automatically — copy or open your email/WhatsApp app with the summary filled in. Stardust confirms stock and timing before printing.</p>
+        </form>
+    </div>
+
+    <div class="section">
+        <h2>Your Own Models Welcome</h2>
+        <p>Already have a file or found a model elsewhere? Stardust can usually print it and can also help <strong>design</strong> something from scratch or tweak an existing idea — design work is quoted separately from the print itself; just ask when you reach out.</p>
+    </div>
+
+    <div class="section">
+        <h2>Pricing</h2>
+        <p>Every quote reflects what the job actually uses on the printer:</p>
+        <ul>
+            <li><strong>Material</strong> — how much filament the print needs and what type (PLA, PETG, specialty colors, and so on)</li>
+            <li><strong>Print time</strong> — how long the run takes from start to finish</li>
+        </ul>
+        <p>Stardust Wisdom sends a quote before printing starts. Design help, troubleshooting after a failed run, and other add-ons are priced separately when they apply.</p>
+
+        <div class="policy-box">
+            <h3>Materials &amp; colors</h3>
+            <p>Stardust keeps an inventory of filaments she has on hand. When you ask for a color or material type, she will check that list first — see <strong>Materials &amp; colors on hand</strong> below.</p>
+            <p>If you want something <em>not</em> in inventory, you have two options:</p>
+            <ol>
+                <li><strong>You supply the filament</strong> — drop off or arrange delivery of your spool, and your quote covers <strong>print time only</strong> (no material charge from Stardust).</li>
+                <li><strong>Ask Stardust to order it</strong> — she may agree to buy filament for your job, but she might <strong>decline</strong> if she does not expect to use enough of the spool on other prints to make it worthwhile.</li>
+            </ol>
+            <p><small>Not sure what is in stock? Message Stardust when you request a quote — she will confirm before anything runs.</small></p>
+        </div>
+
+        <div class="policy-box">
+            <h3>Supports</h3>
+            <p>Some models need printed <strong>supports</strong> to hold overhangs in place. Unless you pay separately for support removal, you get the piece <strong>as-printed</strong> — supports still on. Want supports taken off and the surface cleaned up? Say so when you ask for a quote.</p>
+        </div>
+    </div>
+
+    <div class="section" id="materials-inventory">
+        <h2>Materials &amp; colors on hand</h2>
+        <p class="inventory-note">Current stock (updated as spools change). Pick from this list when you request a print, or ask about the options in <strong>Pricing</strong> if you need something else.</p>
+        <div class="inventory-scroll">
+        <table class="inventory-table" aria-label="Filament inventory on hand">
+            <thead>
+                <tr>
+                    <th scope="col">Material</th>
+                    <th scope="col">Color / finish</th>
+                    <th scope="col">See color</th>
+                    <th scope="col">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Maroon Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-maroon-red.webp" width="48" height="48" alt="Bambu PLA Basic Maroon Red color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-red.webp" width="48" height="48" alt="Bambu PLA Basic Red color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Orange</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-orange.webp" width="48" height="48" alt="Bambu PLA Basic Orange color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Yellow</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-yellow.webp" width="48" height="48" alt="Bambu PLA Basic Yellow color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Bambu Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-bambu-green.webp" width="48" height="48" alt="Bambu PLA Basic Bambu Green color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Mistletoe Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-mistletoe-green.webp" width="48" height="48" alt="Bambu PLA Basic Mistletoe Green color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Turquoise</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-turquoise.webp" width="48" height="48" alt="Bambu PLA Basic Turquoise color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-blue.webp" width="48" height="48" alt="Bambu PLA Basic Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Cobalt Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-cobalt-blue.webp" width="48" height="48" alt="Bambu PLA Basic Cobalt Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Indigo Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-indigo-purple.webp" width="48" height="48" alt="Bambu PLA Basic Indigo Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-purple.webp" width="48" height="48" alt="Bambu PLA Basic Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Hot Pink</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-hot-pink.webp" width="48" height="48" alt="Bambu PLA Basic Hot Pink color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Brown</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-brown.webp" width="48" height="48" alt="Bambu PLA Basic Brown color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Cocoa Brown</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-cocoa-brown.webp" width="48" height="48" alt="Bambu PLA Basic Cocoa Brown color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Jade White</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-jade-white.webp" width="48" height="48" alt="Bambu PLA Basic Jade White color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg with spool; refill also on hand</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Black</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-black.webp" width="48" height="48" alt="Bambu PLA Basic Black color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg with spool; refill also on hand</td>
+                </tr>
+                <tr>
+                    <td>PLA Matte</td>
+                    <td>Marine Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-matte-marine-blue.webp" width="48" height="48" alt="Bambu PLA Matte Marine Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-matte" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Silk+</td>
+                    <td>Gold</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-silk-plus-gold.webp" width="48" height="48" alt="Bambu PLA Silk+ Gold color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-silk-upgrade" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Silk+</td>
+                    <td>Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-silk-plus-blue.webp" width="48" height="48" alt="Bambu PLA Silk+ Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-silk-upgrade" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Silk+</td>
+                    <td>Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-silk-plus-purple.webp" width="48" height="48" alt="Bambu PLA Silk+ Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-silk-upgrade" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Glow</td>
+                    <td>Glow Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-glow-glow-blue.webp" width="48" height="48" alt="Bambu PLA Glow Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-glow" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PETG Translucent</td>
+                    <td>Light Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-petg-translucent-light-blue.webp" width="48" height="48" alt="Bambu PETG Translucent Light Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/petg-translucent" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PETG Translucent</td>
+                    <td>Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-petg-translucent-purple.webp" width="48" height="48" alt="Bambu PETG Translucent Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/petg-translucent" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>Glitter PLA rainbow</td>
+                    <td>Blue / Purple / Pink / Black</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-epelay-glitter-rainbow.webp" width="48" height="48" alt="Epelay glitter rainbow PLA product photo">
+                            <a href="https://www.amazon.com/dp/B0G1M62JXM" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Epelay, 1 kg</td>
+                </tr>
+                <tr>
+                    <td>Rainbow PETG</td>
+                    <td>Translucent blue / purple / pink</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-stronghero-rainbow-petg.webp" width="48" height="48" alt="Stronghero3D translucent rainbow PETG product photo">
+                            <a href="https://www.amazon.com/dp/B0FCBQBF6N" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Stronghero3D, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Sparkle HS PLA</td>
+                    <td>Aurora Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-creator-aurora-green.webp" width="48" height="48" alt="Creator Aurora Green sparkle PLA product photo">
+                            <a href="https://www.amazon.com/dp/B0DPYN478M" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Creator, glitter, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA</td>
+                    <td>Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-3dhojor-silk-red.webp" width="48" height="48" alt="3DHoJor Silk PLA Red product photo">
+                            <a href="https://www.amazon.com/dp/B0D5M28B4W" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>3DHoJor, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA</td>
+                    <td>Purple Chrome</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-overture-purple-chrome.webp" width="48" height="48" alt="Overture Silk PLA Purple Chrome product photo">
+                            <a href="https://www.amazon.com/dp/B0FBWMH7SX" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Overture, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA</td>
+                    <td>Metallic Silver</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-giantarm-silk-silver.webp" width="48" height="48" alt="GIANTARM Silk PLA Metallic Silver product photo">
+                            <a href="https://www.amazon.com/dp/B08VS41SDQ" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>GIANTARM, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA dual</td>
+                    <td>Red / Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-aicopyto-dual-red-green.webp" width="48" height="48" alt="AICOPYTO dual silk red-green product photo">
+                            <a href="https://www.amazon.com/dp/B0DM7Q9731" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>AICOPYTO, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA dual</td>
+                    <td>Black / Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-3dhojor-dual-black-green.webp" width="48" height="48" alt="3DHoJor dual silk black-green product photo">
+                            <a href="https://www.amazon.com/dp/B0CRZ1FSMW" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>3DHoJor, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA dual (mini)</td>
+                    <td>Dual-color set (4×200g)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-amolen-dual-mini.webp" width="48" height="48" alt="AMOLEN dual-color silk mini bundle product photo">
+                            <a href="https://www.amazon.com/dp/B0CPL9R2R8" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>AMOLEN shiny dual-color bundle</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA dual (mini)</td>
+                    <td>Contrast set (6×250g)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-dynta-contrast-mini.webp" width="48" height="48" alt="Dynta contrast dual-color silk mini bundle product photo">
+                            <a href="https://www.amazon.com/dp/B0H82JXWV8" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Dynta: Black-Red, Blue/Purple, Pink-Gold, Blue-Silver, Green-Purple, and more in pack</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA dual (mini)</td>
+                    <td>Vibrant set (6×250g)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-dynta-vibrant-mini.webp" width="48" height="48" alt="Dynta vibrant dual-color silk mini bundle product photo">
+                            <a href="https://www.amazon.com/dp/B0H6HWJJH1" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Dynta: Red-Gold, Blue, Green, Blue-Green/Purple, Yellow, and more in pack</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA+ dual</td>
+                    <td>Blue Silver</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-colourbing-blue-silver.webp" width="48" height="48" alt="Colourbing Blue Silver dual silk PLA+ product photo">
+                            <a href="https://www.amazon.com/dp/B0H698KZKR" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Colourbing, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA triple</td>
+                    <td>Blue / Purple / Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-3dhojor-triple-bpr.webp" width="48" height="48" alt="3DHoJor triple silk blue-purple-red product photo">
+                            <a href="https://www.amazon.com/dp/B0CRZ1VNXJ" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>3DHoJor; ordered 3×1 kg — first spool used up, second in use now</td>
+                </tr>
+                <tr>
+                    <td>Silk Rainbow PLA</td>
+                    <td>Blue–purple–magenta gradient</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-sunlu-rainbow-bpm.webp" width="48" height="48" alt="SUNLU silk rainbow blue-purple-magenta product photo">
+                            <a href="https://www.amazon.com/dp/B0DFC89KTK" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>SUNLU, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk Rainbow PLA</td>
+                    <td>Lilac Violet gradient</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-sunlu-lilac-violet.webp" width="48" height="48" alt="SUNLU silk rainbow lilac violet product photo">
+                            <a href="https://www.amazon.com/dp/B0GTV7D6B2" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>SUNLU, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk Rainbow PLA</td>
+                    <td>Candy (color-shift)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-kingroon-candy-rainbow.webp" width="48" height="48" alt="Kingroon Candy rainbow silk PLA product photo">
+                            <a href="https://www.amazon.com/dp/B0DFWF9S72" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Kingroon, 1 kg spool</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>If You Provide the Model</h2>
+        <p>When you bring your own file (or settings from Bambu Studio), here is how Stardust handles prints:</p>
+
+        <div class="policy-box">
+            <h3>Customer-provided model policy</h3>
+            <ul>
+                <li><strong>Your settings first:</strong> Stardust will try printing with the same settings you used in Bambu Studio when you share them.</li>
+                <li><strong>If a print fails</strong> for reasons other than bed adhesion (for example warping, supports failing mid-print, or model issues), you receive <strong>whatever parts printed successfully</strong>. Stardust is happy to help troubleshoot or adjust the model so it prints reliably — that follow-up work is extra and priced separately.</li>
+                <li><strong>Bed adhesion issues</strong> (first layer not sticking, prints popping off the plate) are different: those are often environmental or prep-related. Stardust will work with you fairly — reprinting when it makes sense, or discussing partial credit or a reprint when adhesion was the only problem.</li>
+            </ul>
+            <p><small>Every file is different; Stardust will confirm expectations before starting a long or expensive run.</small></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Example Prints</h2>
+        <p class="album-note">
+            <strong>More photos:</strong> Full-resolution examples live in Stardust’s
+            <a href="https://photos.google.com/share/AF1QipN06kPfYGlqKE59n1pAeomp-BYkxcIWadZgd5iHRfhJf0Q2m8UU2mFKx2NFgnHTWQ?key=aXNkVTQ3QlFYMktLRlFNbDh1cEtJdElRTHp3VWRB" target="_blank" rel="noopener noreferrer">Google Photos album</a>.
+            Site thumbnails below are placeholders until those images are added to the repo.
+        </p>
+        <div class="gallery">
+            <img src="images/placeholder-01.svg" alt="Placeholder thumbnail for example print 1">
+            <img src="images/placeholder-02.svg" alt="Placeholder thumbnail for example print 2">
+            <img src="images/placeholder-03.svg" alt="Placeholder thumbnail for example print 3">
+            <img src="images/placeholder-04.svg" alt="Placeholder thumbnail for example print 4">
+            <img src="images/placeholder-05.svg" alt="Placeholder thumbnail for example print 5">
+            <img src="images/placeholder-06.svg" alt="Placeholder thumbnail for example print 6">
+        </div>
+    </div>
+
+    <div class="section" style="text-align: center;">
+        <h2>Ready?</h2>
+        <p><a href="#licensed-order" class="btn btn-secondary">Order licensed prints</a></p>
+        <p style="margin-top: 12px;"><a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Request via WhatsApp</a></p>
+    </div>
+
+    <script>
+    (function () {
+        var MODELS = [
+            {
+                id: "hm-small",
+                label: "Horseman spinner — small (~50 g)",
+                designer: "horseman3000",
+                base: 5,
+                bundle: "small"
+            },
+            {
+                id: "hm-medium",
+                label: "Horseman spinner — medium long-stick (~115 g)",
+                designer: "horseman3000",
+                base: 9
+            },
+            {
+                id: "star-small",
+                label: "Star spinner — small (~50 g)",
+                designer: "horseman3000",
+                base: 5,
+                bundle: "small"
+            },
+            {
+                id: "toddy-catalog",
+                label: "Toddy\u2019s Trinkets \u2014 catalog model (listed price from $8)",
+                designer: "Toddy\u2019s Trinkets",
+                base: 8,
+                needsUrl: true
+            },
+            {
+                id: "hm-catalog",
+                label: "horseman3000 \u2014 catalog model (listed price from $8)",
+                designer: "horseman3000",
+                base: 8,
+                needsUrl: true
+            }
+        ];
+
+        var SUPPORTS_FEE = 3;
+
+        function filamentAddon(material) {
+            if (material.indexOf("PLA Basic") === 0) { return 0; }
+            if (material.indexOf("PLA Matte") === 0) { return 1; }
+            if (material.indexOf("PLA Silk+") === 0) { return 2; }
+            if (material.indexOf("PLA Glow") === 0) { return 2; }
+            if (material.indexOf("PETG Translucent") === 0) { return 1; }
+            return 2;
+        }
+
+        function smallSpinnerSubtotal(qty, unitBase, addon) {
+            if (qty <= 0) { return 0; }
+            if (qty === 1) { return unitBase + addon; }
+            if (qty === 2) { return 8 + addon * 2; }
+            if (qty === 3) { return 11 + addon * 3; }
+            return 11 + addon * 3 + (qty - 3) * (unitBase + addon);
+        }
+
+        function computePrice(model, qty, addon, supports) {
+            var subtotal;
+            var detail;
+            if (model.bundle === "small") {
+                subtotal = smallSpinnerSubtotal(qty, model.base, addon);
+                if (qty === 2) {
+                    detail = "2\u00d7 small bundle $8 + filament add-ons";
+                } else if (qty === 3) {
+                    detail = "3\u00d7 small bundle $11 + filament add-ons";
+                } else if (qty > 3) {
+                    detail = "3\u00d7 small bundle $11 + extra singles + filament add-ons";
+                } else {
+                    detail = "$" + model.base + " each + filament add-on";
+                }
+            } else {
+                subtotal = qty * (model.base + addon);
+                detail = qty + "\u00d7 ($" + model.base + " + $" + addon + " filament)";
+            }
+            if (supports) {
+                subtotal += SUPPORTS_FEE;
+                detail += "; support removal +$" + SUPPORTS_FEE;
+            }
+            return { total: subtotal, detail: detail };
+        }
+
+        function formatMoney(n) {
+            return "$" + n.toFixed(2).replace(/\.00$/, "");
+        }
+
+        function selectedModel() {
+            var id = document.getElementById("order-model").value;
+            for (var i = 0; i < MODELS.length; i++) {
+                if (MODELS[i].id === id) { return MODELS[i]; }
+            }
+            return null;
+        }
+
+        function selectedFilament() {
+            var sel = document.getElementById("order-filament");
+            var opt = sel.options[sel.selectedIndex];
+            if (!opt || !opt.value) { return null; }
+            return {
+                material: opt.getAttribute("data-material"),
+                color: opt.getAttribute("data-color"),
+                addon: parseInt(opt.getAttribute("data-addon"), 10) || 0
+            };
+        }
+
+        function buildSummary() {
+            var model = selectedModel();
+            var fil = selectedFilament();
+            var name = document.getElementById("order-name").value.trim();
+            var contact = document.getElementById("order-contact").value.trim();
+            var qty = parseInt(document.getElementById("order-qty").value, 10) || 1;
+            var notes = document.getElementById("order-notes").value.trim();
+            var supports = document.getElementById("order-supports").checked;
+            var modelUrl = document.getElementById("order-model-url").value.trim();
+            if (!model || !fil) { return null; }
+            var price = computePrice(model, qty, fil.addon, supports);
+            var lines = [
+                "3D print order (licensed models)",
+                "",
+                "Name: " + name,
+                "Contact: " + contact,
+                "Model: " + model.label,
+                "Designer: " + model.designer
+            ];
+            if (model.needsUrl && modelUrl) {
+                lines.push("MakerWorld link: " + modelUrl);
+            }
+            lines.push(
+                "Filament: " + fil.material + " — " + fil.color,
+                "Quantity: " + qty,
+                "Support removal: " + (supports ? "yes (+$" + SUPPORTS_FEE + ")" : "no"),
+                "Estimated total: " + formatMoney(price.total) + " (" + price.detail + ")",
+                "",
+                "Notes: " + (notes || "(none)"),
+                "",
+                "— Sent from wisdomfamily.org/craftedwithwisdom/"
+            );
+            return {
+                text: lines.join("\n"),
+                price: price,
+                model: model,
+                fil: fil,
+                qty: qty,
+                name: name,
+                contact: contact
+            };
+        }
+
+        function refreshPricing() {
+            var model = selectedModel();
+            var fil = selectedFilament();
+            var qty = parseInt(document.getElementById("order-qty").value, 10) || 1;
+            var supports = document.getElementById("order-supports").checked;
+            var totalEl = document.getElementById("order-total-display");
+            var breakdownEl = document.getElementById("order-price-breakdown");
+            if (!model || !fil) {
+                totalEl.textContent = "Estimated total: —";
+                breakdownEl.textContent = "Choose a model and filament to see the breakdown.";
+                return;
+            }
+            var price = computePrice(model, qty, fil.addon, supports);
+            totalEl.textContent = "Estimated total: " + formatMoney(price.total);
+            var addonNote = fil.addon ? " (+$" + fil.addon + "/pc " + fil.material + ")" : " (no filament surcharge for PLA Basic)";
+            breakdownEl.textContent = price.detail + addonNote;
+        }
+
+        function populateModels() {
+            var sel = document.getElementById("order-model");
+            MODELS.forEach(function (m) {
+                var opt = document.createElement("option");
+                opt.value = m.id;
+                opt.textContent = m.label;
+                sel.appendChild(opt);
+            });
+        }
+
+        function populateFilaments() {
+            var sel = document.getElementById("order-filament");
+            var rows = document.querySelectorAll(".inventory-table tbody tr");
+            rows.forEach(function (tr) {
+                var cells = tr.querySelectorAll("td");
+                if (cells.length < 2) { return; }
+                var material = cells[0].textContent.trim();
+                var color = cells[1].textContent.trim();
+                var addon = filamentAddon(material);
+                var opt = document.createElement("option");
+                opt.value = material + "|" + color;
+                opt.textContent = material + " — " + color + (addon ? " (+$" + addon + ")" : "");
+                opt.setAttribute("data-material", material);
+                opt.setAttribute("data-color", color);
+                opt.setAttribute("data-addon", String(addon));
+                sel.appendChild(opt);
+            });
+        }
+
+        function toggleModelUrl() {
+            var model = selectedModel();
+            var wrap = document.getElementById("model-url-wrap");
+            var urlInput = document.getElementById("order-model-url");
+            if (model && model.needsUrl) {
+                wrap.hidden = false;
+                urlInput.required = true;
+            } else {
+                wrap.hidden = true;
+                urlInput.required = false;
+                urlInput.value = "";
+            }
+        }
+
+        function setStatus(msg) {
+            document.getElementById("order-status").textContent = msg || "";
+        }
+
+        function updateMailLinks() {
+            var summary = buildSummary();
+            var emailBtn = document.getElementById("order-email-btn");
+            var waBtn = document.getElementById("order-whatsapp-btn");
+            if (!summary || !summary.name || !summary.contact) {
+                emailBtn.setAttribute("href", "#");
+                emailBtn.setAttribute("aria-disabled", "true");
+                waBtn.setAttribute("href", "#");
+                return;
+            }
+            var subject = encodeURIComponent("3D print order — licensed model");
+            var body = encodeURIComponent(summary.text);
+            emailBtn.setAttribute("href", "mailto:?subject=" + subject + "&body=" + body);
+            emailBtn.removeAttribute("aria-disabled");
+            waBtn.setAttribute(
+                "href",
+                "https://wa.me/?text=" + encodeURIComponent(summary.text)
+            );
+        }
+
+        document.getElementById("order-model").addEventListener("change", function () {
+            toggleModelUrl();
+            refreshPricing();
+            updateMailLinks();
+        });
+        document.getElementById("order-filament").addEventListener("change", function () {
+            refreshPricing();
+            updateMailLinks();
+        });
+        ["order-qty", "order-name", "order-contact", "order-notes", "order-model-url"].forEach(function (id) {
+            document.getElementById(id).addEventListener("input", function () {
+                refreshPricing();
+                updateMailLinks();
+            });
+        });
+        document.getElementById("order-supports").addEventListener("change", function () {
+            refreshPricing();
+            updateMailLinks();
+        });
+
+        document.getElementById("order-copy-btn").addEventListener("click", function () {
+            var summary = buildSummary();
+            if (!summary) {
+                setStatus("Choose a model and filament first.");
+                return;
+            }
+            if (!summary.name || !summary.contact) {
+                setStatus("Add your name and contact so Stardust can reply.");
+                return;
+            }
+            if (summary.model.needsUrl && !document.getElementById("order-model-url").value.trim()) {
+                setStatus("Paste the MakerWorld link for that catalog model.");
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summary.text).then(function () {
+                    setStatus("Order summary copied — paste into WhatsApp or email.");
+                }).catch(function () {
+                    setStatus("Could not copy automatically; use Email or WhatsApp buttons.");
+                });
+            } else {
+                setStatus("Copy not supported here — use Email or WhatsApp buttons.");
+            }
+        });
+
+        document.getElementById("order-email-btn").addEventListener("click", function (e) {
+            var summary = buildSummary();
+            if (!summary || !summary.name || !summary.contact) {
+                e.preventDefault();
+                setStatus("Fill in name, contact, model, and filament first.");
+            }
+        });
+
+        populateModels();
+        populateFilaments();
+        refreshPricing();
+    })();
+    </script>
+
+</body>
+</html>
