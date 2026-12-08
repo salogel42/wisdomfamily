@@ -138,6 +138,31 @@
             color: #2d4a6f;
             font-weight: bold;
         }
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+        .inventory-table th,
+        .inventory-table td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .inventory-table th {
+            color: #2d4a6f;
+            font-weight: bold;
+            background: #f4f6f8;
+        }
+        .inventory-table tr:last-child td {
+            border-bottom: none;
+        }
+        .inventory-note {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body>
@@ -204,9 +229,53 @@
         <p>Stardust Wisdom sends a quote before printing starts. Design help, troubleshooting after a failed run, and other add-ons are priced separately when they apply.</p>
 
         <div class="policy-box">
+            <h3>Materials &amp; colors</h3>
+            <p>Stardust keeps an inventory of filaments she has on hand. When you ask for a color or material type, she will check that list first — see <strong>Materials &amp; colors on hand</strong> below.</p>
+            <p>If you want something <em>not</em> in inventory, you have two options:</p>
+            <ol>
+                <li><strong>You supply the filament</strong> — drop off or arrange delivery of your spool, and your quote covers <strong>print time only</strong> (no material charge from Stardust).</li>
+                <li><strong>Ask Stardust to order it</strong> — she may agree to buy filament for your job, but she might <strong>decline</strong> if she does not expect to use enough of the spool on other prints to make it worthwhile.</li>
+            </ol>
+            <p><small>Not sure what is in stock? Message Stardust when you request a quote — she will confirm before anything runs.</small></p>
+        </div>
+
+        <div class="policy-box">
             <h3>Supports</h3>
             <p>Some models need printed <strong>supports</strong> to hold overhangs in place. Unless you pay separately for support removal, you get the piece <strong>as-printed</strong> — supports still on. Want supports taken off and the surface cleaned up? Say so when you ask for a quote.</p>
         </div>
+    </div>
+
+    <div class="section">
+        <h2>Materials &amp; colors on hand</h2>
+        <p class="inventory-note">Current stock (updated as spools change). Pick from this list when you request a print, or ask about the options in <strong>Pricing</strong> if you need something else.</p>
+        <table class="inventory-table" aria-label="Filament inventory on hand">
+            <thead>
+                <tr>
+                    <th scope="col">Material</th>
+                    <th scope="col">Color / finish</th>
+                    <th scope="col">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- INVENTORY: add rows below — replace example lines with real stock -->
+                <tr>
+                    <td>PLA</td>
+                    <td><em>example — replace with color name</em></td>
+                    <td><em>optional note</em></td>
+                </tr>
+                <tr>
+                    <td>PETG</td>
+                    <td><em>example — replace with color name</em></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Specialty</td>
+                    <td><em>example — e.g. silk, wood fill</em></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        <p><small>Rows marked as examples are placeholders until Stardust fills in real spools. When in doubt, ask on WhatsApp before you choose a color.</small></p>
     </div>
 
     <div class="section">
