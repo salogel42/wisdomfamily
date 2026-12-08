@@ -189,6 +189,104 @@
             font-size: 0.95rem;
             margin-bottom: 0;
         }
+        .order-form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 4px;
+            color: #2d4a6f;
+        }
+        .order-form input[type="text"],
+        .order-form input[type="email"],
+        .order-form input[type="tel"],
+        .order-form input[type="number"],
+        .order-form input[type="url"],
+        .order-form select,
+        .order-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid #c5d8f0;
+            border-radius: 6px;
+            font: inherit;
+        }
+        .order-form textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+        .order-form .field-hint {
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+        .price-box {
+            background: #e8f0fa;
+            border: 1px solid #c5d8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 16px 0;
+        }
+        .price-box .total {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #2d4a6f;
+        }
+        .price-box .breakdown {
+            font-size: 0.95rem;
+            color: #444;
+            margin-top: 6px;
+        }
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .order-actions button,
+        .order-actions a.btn-form {
+            border: none;
+            cursor: pointer;
+            font: inherit;
+        }
+        .btn-form {
+            display: inline-block;
+            background-color: #2d4a6f;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-form:hover {
+            background-color: #1e3550;
+        }
+        .btn-form-secondary {
+            background-color: #5a6f85;
+        }
+        .btn-form-secondary:hover {
+            background-color: #4a5d70;
+        }
+        .order-status {
+            min-height: 1.4em;
+            font-size: 0.95rem;
+            color: #2c5e3b;
+            margin-top: 10px;
+        }
+        .order-form .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 14px;
+            font-weight: normal;
+        }
+        .order-form .checkbox-row input {
+            width: auto;
+            margin-top: 4px;
+        }
+        #model-url-wrap[hidden] {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -207,7 +305,8 @@
         <h2>Request a Print</h2>
         <p>The easiest way to get started is to message Stardust in the neighborhood WhatsApp group. Include what you want printed and any links or files you already have.</p>
         <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Open WhatsApp Group</a>
-        <p style="margin-top: 16px; font-size: 0.95rem; color: #555;">Prefer email? Contact Stardust Wisdom directly with the subject <strong>3D print request</strong> and the details below.</p>
+        <p style="margin-top: 16px; font-size: 0.95rem; color: #555;">Ordering a <strong>licensed</strong> horseman or Toddy’s print in stock colors? Use the <a href="#licensed-order"><strong>licensed print order form</strong></a> for list prices and a ready-to-send summary.</p>
+        <p style="margin-top: 8px; font-size: 0.95rem; color: #555;">Prefer email for other requests? Contact Stardust Wisdom directly with the subject <strong>3D print request</strong> and the details below.</p>
     </div>
 
     <div class="section">
@@ -238,6 +337,59 @@
         </div>
 
         <p><small>Found something on their pages? Send the model link in your request.</small></p>
+    </div>
+
+    <div class="section" id="licensed-order">
+        <h2>Order Licensed Prints</h2>
+        <p>Fixed list prices for models Stardust has permission to sell from <strong>horseman3000</strong> and <strong>Toddy’s Trinkets</strong>. Pick a color from <a href="#materials-inventory">materials on hand</a>; totals update as you choose. (Community choir sliding-scale pricing does not apply on this form.)</p>
+
+        <form class="order-form" id="licensed-order-form" action="#" method="get" novalidate>
+            <label for="order-name">Your name</label>
+            <input type="text" id="order-name" name="name" autocomplete="name" required>
+
+            <label for="order-contact">Email or phone</label>
+            <input type="text" id="order-contact" name="contact" autocomplete="email" required placeholder="So Stardust can confirm pickup or delivery">
+
+            <label for="order-model">Model</label>
+            <select id="order-model" name="model" required>
+                <option value="">Choose a model…</option>
+            </select>
+
+            <div id="model-url-wrap" hidden>
+                <label for="order-model-url">MakerWorld model link</label>
+                <input type="url" id="order-model-url" name="modelUrl" placeholder="https://makerworld.com/en/models/…">
+                <p class="field-hint">Paste the exact listing you want. Stardust confirms it is licensed for resale before printing.</p>
+            </div>
+
+            <label for="order-filament">Filament (from current stock)</label>
+            <select id="order-filament" name="filament" required>
+                <option value="">Choose material and color…</option>
+            </select>
+
+            <label for="order-qty">Quantity</label>
+            <input type="number" id="order-qty" name="qty" min="1" max="99" value="1" required>
+
+            <label class="checkbox-row" for="order-supports">
+                <input type="checkbox" id="order-supports" name="supportRemoval">
+                <span>Add support removal and cleanup (+$3 per order)</span>
+            </label>
+
+            <label for="order-notes">Notes <span class="field-hint">(optional)</span></label>
+            <textarea id="order-notes" name="notes" placeholder="Pickup preference, second color for dual prints, etc."></textarea>
+
+            <div class="price-box" aria-live="polite">
+                <div class="total" id="order-total-display">Estimated total: —</div>
+                <div class="breakdown" id="order-price-breakdown">Choose a model and filament to see the breakdown.</div>
+            </div>
+
+            <div class="order-actions">
+                <button type="button" class="btn-form" id="order-copy-btn">Copy order summary</button>
+                <a class="btn-form btn-form-secondary" id="order-email-btn" href="#">Email order to Stardust</a>
+                <a class="btn" id="order-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+            </div>
+            <p class="order-status" id="order-status" role="status"></p>
+            <p class="field-hint">Nothing is sent automatically — copy or open your email/WhatsApp app with the summary filled in. Stardust confirms stock and timing before printing.</p>
+        </form>
     </div>
 
     <div class="section">
@@ -271,7 +423,7 @@
         </div>
     </div>
 
-    <div class="section">
+    <div class="section" id="materials-inventory">
         <h2>Materials &amp; colors on hand</h2>
         <p class="inventory-note">Current stock (updated as spools change). Pick from this list when you request a print, or ask about the options in <strong>Pricing</strong> if you need something else.</p>
         <div class="inventory-scroll">
@@ -753,8 +905,302 @@
 
     <div class="section" style="text-align: center;">
         <h2>Ready?</h2>
-        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Request via WhatsApp</a>
+        <p><a href="#licensed-order" class="btn btn-secondary">Order licensed prints</a></p>
+        <p style="margin-top: 12px;"><a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Request via WhatsApp</a></p>
     </div>
+
+    <script>
+    (function () {
+        var MODELS = [
+            {
+                id: "hm-small",
+                label: "Horseman spinner — small (~50 g)",
+                designer: "horseman3000",
+                base: 5,
+                bundle: "small"
+            },
+            {
+                id: "hm-medium",
+                label: "Horseman spinner — medium long-stick (~115 g)",
+                designer: "horseman3000",
+                base: 9
+            },
+            {
+                id: "star-small",
+                label: "Star spinner — small (~50 g)",
+                designer: "horseman3000",
+                base: 5,
+                bundle: "small"
+            },
+            {
+                id: "toddy-catalog",
+                label: "Toddy\u2019s Trinkets \u2014 catalog model (listed price from $8)",
+                designer: "Toddy\u2019s Trinkets",
+                base: 8,
+                needsUrl: true
+            },
+            {
+                id: "hm-catalog",
+                label: "horseman3000 \u2014 catalog model (listed price from $8)",
+                designer: "horseman3000",
+                base: 8,
+                needsUrl: true
+            }
+        ];
+
+        var SUPPORTS_FEE = 3;
+
+        function filamentAddon(material) {
+            if (material.indexOf("PLA Basic") === 0) { return 0; }
+            if (material.indexOf("PLA Matte") === 0) { return 1; }
+            if (material.indexOf("PLA Silk+") === 0) { return 2; }
+            if (material.indexOf("PLA Glow") === 0) { return 2; }
+            if (material.indexOf("PETG Translucent") === 0) { return 1; }
+            return 2;
+        }
+
+        function smallSpinnerSubtotal(qty, unitBase, addon) {
+            if (qty <= 0) { return 0; }
+            if (qty === 1) { return unitBase + addon; }
+            if (qty === 2) { return 8 + addon * 2; }
+            if (qty === 3) { return 11 + addon * 3; }
+            return 11 + addon * 3 + (qty - 3) * (unitBase + addon);
+        }
+
+        function computePrice(model, qty, addon, supports) {
+            var subtotal;
+            var detail;
+            if (model.bundle === "small") {
+                subtotal = smallSpinnerSubtotal(qty, model.base, addon);
+                if (qty === 2) {
+                    detail = "2\u00d7 small bundle $8 + filament add-ons";
+                } else if (qty === 3) {
+                    detail = "3\u00d7 small bundle $11 + filament add-ons";
+                } else if (qty > 3) {
+                    detail = "3\u00d7 small bundle $11 + extra singles + filament add-ons";
+                } else {
+                    detail = "$" + model.base + " each + filament add-on";
+                }
+            } else {
+                subtotal = qty * (model.base + addon);
+                detail = qty + "\u00d7 ($" + model.base + " + $" + addon + " filament)";
+            }
+            if (supports) {
+                subtotal += SUPPORTS_FEE;
+                detail += "; support removal +$" + SUPPORTS_FEE;
+            }
+            return { total: subtotal, detail: detail };
+        }
+
+        function formatMoney(n) {
+            return "$" + n.toFixed(2).replace(/\.00$/, "");
+        }
+
+        function selectedModel() {
+            var id = document.getElementById("order-model").value;
+            for (var i = 0; i < MODELS.length; i++) {
+                if (MODELS[i].id === id) { return MODELS[i]; }
+            }
+            return null;
+        }
+
+        function selectedFilament() {
+            var sel = document.getElementById("order-filament");
+            var opt = sel.options[sel.selectedIndex];
+            if (!opt || !opt.value) { return null; }
+            return {
+                material: opt.getAttribute("data-material"),
+                color: opt.getAttribute("data-color"),
+                addon: parseInt(opt.getAttribute("data-addon"), 10) || 0
+            };
+        }
+
+        function buildSummary() {
+            var model = selectedModel();
+            var fil = selectedFilament();
+            var name = document.getElementById("order-name").value.trim();
+            var contact = document.getElementById("order-contact").value.trim();
+            var qty = parseInt(document.getElementById("order-qty").value, 10) || 1;
+            var notes = document.getElementById("order-notes").value.trim();
+            var supports = document.getElementById("order-supports").checked;
+            var modelUrl = document.getElementById("order-model-url").value.trim();
+            if (!model || !fil) { return null; }
+            var price = computePrice(model, qty, fil.addon, supports);
+            var lines = [
+                "3D print order (licensed models)",
+                "",
+                "Name: " + name,
+                "Contact: " + contact,
+                "Model: " + model.label,
+                "Designer: " + model.designer
+            ];
+            if (model.needsUrl && modelUrl) {
+                lines.push("MakerWorld link: " + modelUrl);
+            }
+            lines.push(
+                "Filament: " + fil.material + " — " + fil.color,
+                "Quantity: " + qty,
+                "Support removal: " + (supports ? "yes (+$" + SUPPORTS_FEE + ")" : "no"),
+                "Estimated total: " + formatMoney(price.total) + " (" + price.detail + ")",
+                "",
+                "Notes: " + (notes || "(none)"),
+                "",
+                "— Sent from wisdomfamily.org/littlefreelibrary/3dprinting/"
+            );
+            return {
+                text: lines.join("\n"),
+                price: price,
+                model: model,
+                fil: fil,
+                qty: qty,
+                name: name,
+                contact: contact
+            };
+        }
+
+        function refreshPricing() {
+            var model = selectedModel();
+            var fil = selectedFilament();
+            var qty = parseInt(document.getElementById("order-qty").value, 10) || 1;
+            var supports = document.getElementById("order-supports").checked;
+            var totalEl = document.getElementById("order-total-display");
+            var breakdownEl = document.getElementById("order-price-breakdown");
+            if (!model || !fil) {
+                totalEl.textContent = "Estimated total: —";
+                breakdownEl.textContent = "Choose a model and filament to see the breakdown.";
+                return;
+            }
+            var price = computePrice(model, qty, fil.addon, supports);
+            totalEl.textContent = "Estimated total: " + formatMoney(price.total);
+            var addonNote = fil.addon ? " (+$" + fil.addon + "/pc " + fil.material + ")" : " (no filament surcharge for PLA Basic)";
+            breakdownEl.textContent = price.detail + addonNote;
+        }
+
+        function populateModels() {
+            var sel = document.getElementById("order-model");
+            MODELS.forEach(function (m) {
+                var opt = document.createElement("option");
+                opt.value = m.id;
+                opt.textContent = m.label;
+                sel.appendChild(opt);
+            });
+        }
+
+        function populateFilaments() {
+            var sel = document.getElementById("order-filament");
+            var rows = document.querySelectorAll(".inventory-table tbody tr");
+            rows.forEach(function (tr) {
+                var cells = tr.querySelectorAll("td");
+                if (cells.length < 2) { return; }
+                var material = cells[0].textContent.trim();
+                var color = cells[1].textContent.trim();
+                var addon = filamentAddon(material);
+                var opt = document.createElement("option");
+                opt.value = material + "|" + color;
+                opt.textContent = material + " — " + color + (addon ? " (+$" + addon + ")" : "");
+                opt.setAttribute("data-material", material);
+                opt.setAttribute("data-color", color);
+                opt.setAttribute("data-addon", String(addon));
+                sel.appendChild(opt);
+            });
+        }
+
+        function toggleModelUrl() {
+            var model = selectedModel();
+            var wrap = document.getElementById("model-url-wrap");
+            var urlInput = document.getElementById("order-model-url");
+            if (model && model.needsUrl) {
+                wrap.hidden = false;
+                urlInput.required = true;
+            } else {
+                wrap.hidden = true;
+                urlInput.required = false;
+                urlInput.value = "";
+            }
+        }
+
+        function setStatus(msg) {
+            document.getElementById("order-status").textContent = msg || "";
+        }
+
+        function updateMailLinks() {
+            var summary = buildSummary();
+            var emailBtn = document.getElementById("order-email-btn");
+            var waBtn = document.getElementById("order-whatsapp-btn");
+            if (!summary || !summary.name || !summary.contact) {
+                emailBtn.setAttribute("href", "#");
+                emailBtn.setAttribute("aria-disabled", "true");
+                waBtn.setAttribute("href", "#");
+                return;
+            }
+            var subject = encodeURIComponent("3D print order — licensed model");
+            var body = encodeURIComponent(summary.text);
+            emailBtn.setAttribute("href", "mailto:?subject=" + subject + "&body=" + body);
+            emailBtn.removeAttribute("aria-disabled");
+            waBtn.setAttribute(
+                "href",
+                "https://wa.me/?text=" + encodeURIComponent(summary.text)
+            );
+        }
+
+        document.getElementById("order-model").addEventListener("change", function () {
+            toggleModelUrl();
+            refreshPricing();
+            updateMailLinks();
+        });
+        document.getElementById("order-filament").addEventListener("change", function () {
+            refreshPricing();
+            updateMailLinks();
+        });
+        ["order-qty", "order-name", "order-contact", "order-notes", "order-model-url"].forEach(function (id) {
+            document.getElementById(id).addEventListener("input", function () {
+                refreshPricing();
+                updateMailLinks();
+            });
+        });
+        document.getElementById("order-supports").addEventListener("change", function () {
+            refreshPricing();
+            updateMailLinks();
+        });
+
+        document.getElementById("order-copy-btn").addEventListener("click", function () {
+            var summary = buildSummary();
+            if (!summary) {
+                setStatus("Choose a model and filament first.");
+                return;
+            }
+            if (!summary.name || !summary.contact) {
+                setStatus("Add your name and contact so Stardust can reply.");
+                return;
+            }
+            if (summary.model.needsUrl && !document.getElementById("order-model-url").value.trim()) {
+                setStatus("Paste the MakerWorld link for that catalog model.");
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summary.text).then(function () {
+                    setStatus("Order summary copied — paste into WhatsApp or email.");
+                }).catch(function () {
+                    setStatus("Could not copy automatically; use Email or WhatsApp buttons.");
+                });
+            } else {
+                setStatus("Copy not supported here — use Email or WhatsApp buttons.");
+            }
+        });
+
+        document.getElementById("order-email-btn").addEventListener("click", function (e) {
+            var summary = buildSummary();
+            if (!summary || !summary.name || !summary.contact) {
+                e.preventDefault();
+                setStatus("Fill in name, contact, model, and filament first.");
+            }
+        });
+
+        populateModels();
+        populateFilaments();
+        refreshPricing();
+    })();
+    </script>
 
 </body>
 </html>
