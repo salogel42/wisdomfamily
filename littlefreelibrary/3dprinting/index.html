@@ -138,10 +138,15 @@
             color: #2d4a6f;
             font-weight: bold;
         }
+        .inventory-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 12px;
+        }
         .inventory-table {
             width: 100%;
+            min-width: 520px;
             border-collapse: collapse;
-            margin-top: 12px;
             font-size: 0.95rem;
         }
         .inventory-table th,
@@ -149,6 +154,7 @@
             text-align: left;
             padding: 8px 10px;
             border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
         }
         .inventory-table th {
             color: #2d4a6f;
@@ -157,6 +163,26 @@
         }
         .inventory-table tr:last-child td {
             border-bottom: none;
+        }
+        .filament-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filament-preview img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            background: #fff;
+        }
+        .filament-preview a {
+            color: #2d4a6f;
+            font-size: 0.88rem;
+            font-weight: bold;
         }
         .inventory-note {
             color: #555;
@@ -180,7 +206,7 @@
     <div class="section request-banner">
         <h2>Request a Print</h2>
         <p>The easiest way to get started is to message Stardust in the neighborhood WhatsApp group. Include what you want printed and any links or files you already have.</p>
-        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener">Open WhatsApp Group</a>
+        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Open WhatsApp Group</a>
         <p style="margin-top: 16px; font-size: 0.95rem; color: #555;">Prefer email? Contact Stardust Wisdom directly with the subject <strong>3D print request</strong> and the details below.</p>
     </div>
 
@@ -202,13 +228,13 @@
         <div class="creator-card">
             <h3>Toddy’s Trinkets</h3>
             <p>Playful figures, fidgets, and display pieces with lots of personality.</p>
-            <p><a href="https://makerworld.com/en/@ToddysTrinkets" target="_blank" rel="noopener">makerworld.com/en/@ToddysTrinkets</a></p>
+            <p><a href="https://makerworld.com/en/@ToddysTrinkets" target="_blank" rel="noopener noreferrer">makerworld.com/en/@ToddysTrinkets</a></p>
         </div>
 
         <div class="creator-card">
             <h3>horseman3000</h3>
             <p>Detailed models and creative builds — browse the catalog for ideas.</p>
-            <p><a href="https://makerworld.com/en/@horseman3000" target="_blank" rel="noopener">makerworld.com/en/@horseman3000</a></p>
+            <p><a href="https://makerworld.com/en/@horseman3000" target="_blank" rel="noopener noreferrer">makerworld.com/en/@horseman3000</a></p>
         </div>
 
         <p><small>Found something on their pages? Send the model link in your request.</small></p>
@@ -248,212 +274,449 @@
     <div class="section">
         <h2>Materials &amp; colors on hand</h2>
         <p class="inventory-note">Current stock (updated as spools change). Pick from this list when you request a print, or ask about the options in <strong>Pricing</strong> if you need something else.</p>
+        <div class="inventory-scroll">
         <table class="inventory-table" aria-label="Filament inventory on hand">
             <thead>
                 <tr>
                     <th scope="col">Material</th>
                     <th scope="col">Color / finish</th>
+                    <th scope="col">See color</th>
                     <th scope="col">Notes</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>PLA Basic</td>
-                    <td>Bambu Green</td>
-                    <td>1 kg refill</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Black</td>
-                    <td>1 kg with spool; refill also on hand</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Blue</td>
-                    <td>1 kg, with spool</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Brown</td>
-                    <td>1 kg refill</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Cobalt Blue</td>
-                    <td>1 kg refill</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Cocoa Brown</td>
-                    <td>1 kg, with spool</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Hot Pink</td>
-                    <td>1 kg, with spool</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Indigo Purple</td>
-                    <td>1 kg, with spool</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Jade White</td>
-                    <td>1 kg with spool; refill also on hand</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
                     <td>Maroon Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-maroon-red.webp" width="48" height="48" alt="Bambu PLA Basic Maroon Red color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg refill</td>
                 </tr>
                 <tr>
                     <td>PLA Basic</td>
-                    <td>Mistletoe Green</td>
+                    <td>Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-red.webp" width="48" height="48" alt="Bambu PLA Basic Red color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg refill</td>
                 </tr>
                 <tr>
                     <td>PLA Basic</td>
                     <td>Orange</td>
-                    <td>1 kg refill</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Purple</td>
-                    <td>1 kg refill</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Red</td>
-                    <td>1 kg refill</td>
-                </tr>
-                <tr>
-                    <td>PLA Basic</td>
-                    <td>Turquoise</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-orange.webp" width="48" height="48" alt="Bambu PLA Basic Orange color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg refill</td>
                 </tr>
                 <tr>
                     <td>PLA Basic</td>
                     <td>Yellow</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-yellow.webp" width="48" height="48" alt="Bambu PLA Basic Yellow color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Bambu Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-bambu-green.webp" width="48" height="48" alt="Bambu PLA Basic Bambu Green color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Mistletoe Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-mistletoe-green.webp" width="48" height="48" alt="Bambu PLA Basic Mistletoe Green color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Turquoise</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-turquoise.webp" width="48" height="48" alt="Bambu PLA Basic Turquoise color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-blue.webp" width="48" height="48" alt="Bambu PLA Basic Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Cobalt Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-cobalt-blue.webp" width="48" height="48" alt="Bambu PLA Basic Cobalt Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Indigo Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-indigo-purple.webp" width="48" height="48" alt="Bambu PLA Basic Indigo Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-purple.webp" width="48" height="48" alt="Bambu PLA Basic Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Hot Pink</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-hot-pink.webp" width="48" height="48" alt="Bambu PLA Basic Hot Pink color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Brown</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-brown.webp" width="48" height="48" alt="Bambu PLA Basic Brown color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg refill</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Cocoa Brown</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-cocoa-brown.webp" width="48" height="48" alt="Bambu PLA Basic Cocoa Brown color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Jade White</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-jade-white.webp" width="48" height="48" alt="Bambu PLA Basic Jade White color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg with spool; refill also on hand</td>
+                </tr>
+                <tr>
+                    <td>PLA Basic</td>
+                    <td>Black</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-basic-black.webp" width="48" height="48" alt="Bambu PLA Basic Black color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-basic-filament" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg with spool; refill also on hand</td>
                 </tr>
                 <tr>
                     <td>PLA Matte</td>
                     <td>Marine Blue</td>
-                    <td>1 kg, with spool</td>
-                </tr>
-                <tr>
-                    <td>PLA Silk+</td>
-                    <td>Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-matte-marine-blue.webp" width="48" height="48" alt="Bambu PLA Matte Marine Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-matte" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg, with spool</td>
                 </tr>
                 <tr>
                     <td>PLA Silk+</td>
                     <td>Gold</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-silk-plus-gold.webp" width="48" height="48" alt="Bambu PLA Silk+ Gold color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-silk-upgrade" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
+                    <td>1 kg, with spool</td>
+                </tr>
+                <tr>
+                    <td>PLA Silk+</td>
+                    <td>Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-silk-plus-blue.webp" width="48" height="48" alt="Bambu PLA Silk+ Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-silk-upgrade" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg, with spool</td>
                 </tr>
                 <tr>
                     <td>PLA Silk+</td>
                     <td>Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-silk-plus-purple.webp" width="48" height="48" alt="Bambu PLA Silk+ Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-silk-upgrade" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg, with spool</td>
                 </tr>
                 <tr>
                     <td>PLA Glow</td>
                     <td>Glow Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-pla-glow-glow-blue.webp" width="48" height="48" alt="Bambu PLA Glow Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/pla-glow" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg, with spool</td>
                 </tr>
                 <tr>
                     <td>PETG Translucent</td>
                     <td>Light Blue</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-petg-translucent-light-blue.webp" width="48" height="48" alt="Bambu PETG Translucent Light Blue color swatch">
+                            <a href="https://us.store.bambulab.com/products/petg-translucent" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg refill</td>
                 </tr>
                 <tr>
                     <td>PETG Translucent</td>
                     <td>Purple</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/bambu-petg-translucent-purple.webp" width="48" height="48" alt="Bambu PETG Translucent Purple color swatch">
+                            <a href="https://us.store.bambulab.com/products/petg-translucent" target="_blank" rel="noopener noreferrer">Bambu store</a>
+                        </div>
+                    </td>
                     <td>1 kg refill</td>
                 </tr>
                 <tr>
                     <td>Glitter PLA rainbow</td>
                     <td>Blue / Purple / Pink / Black</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-epelay-glitter-rainbow.webp" width="48" height="48" alt="Epelay glitter rainbow PLA product photo">
+                            <a href="https://www.amazon.com/dp/B0G1M62JXM" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Epelay, 1 kg</td>
                 </tr>
                 <tr>
                     <td>Rainbow PETG</td>
                     <td>Translucent blue / purple / pink</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-stronghero-rainbow-petg.webp" width="48" height="48" alt="Stronghero3D translucent rainbow PETG product photo">
+                            <a href="https://www.amazon.com/dp/B0FCBQBF6N" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Stronghero3D, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Sparkle HS PLA</td>
                     <td>Aurora Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-creator-aurora-green.webp" width="48" height="48" alt="Creator Aurora Green sparkle PLA product photo">
+                            <a href="https://www.amazon.com/dp/B0DPYN478M" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Creator, glitter, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk PLA</td>
-                    <td>Metallic Silver</td>
-                    <td>GIANTARM, 1 kg spool</td>
+                    <td>Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-3dhojor-silk-red.webp" width="48" height="48" alt="3DHoJor Silk PLA Red product photo">
+                            <a href="https://www.amazon.com/dp/B0D5M28B4W" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>3DHoJor, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk PLA</td>
                     <td>Purple Chrome</td>
-                    <td>Overture bi-color, 1 kg spool</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-overture-purple-chrome.webp" width="48" height="48" alt="Overture Silk PLA Purple Chrome product photo">
+                            <a href="https://www.amazon.com/dp/B0FBWMH7SX" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>Overture, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk PLA</td>
-                    <td>Red</td>
-                    <td>3DHoJor, 1 kg spool</td>
-                </tr>
-                <tr>
-                    <td>Silk PLA dual</td>
-                    <td>Black / Green</td>
-                    <td>3DHoJor, 1 kg spool</td>
+                    <td>Metallic Silver</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-giantarm-silk-silver.webp" width="48" height="48" alt="GIANTARM Silk PLA Metallic Silver product photo">
+                            <a href="https://www.amazon.com/dp/B08VS41SDQ" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>GIANTARM, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk PLA dual</td>
                     <td>Red / Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-aicopyto-dual-red-green.webp" width="48" height="48" alt="AICOPYTO dual silk red-green product photo">
+                            <a href="https://www.amazon.com/dp/B0DM7Q9731" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>AICOPYTO, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk PLA dual</td>
+                    <td>Black / Green</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-3dhojor-dual-black-green.webp" width="48" height="48" alt="3DHoJor dual silk black-green product photo">
+                            <a href="https://www.amazon.com/dp/B0CRZ1FSMW" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>3DHoJor, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk PLA dual (mini)</td>
                     <td>Dual-color set (4×200g)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-amolen-dual-mini.webp" width="48" height="48" alt="AMOLEN dual-color silk mini bundle product photo">
+                            <a href="https://www.amazon.com/dp/B0CPL9R2R8" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>AMOLEN shiny dual-color bundle</td>
                 </tr>
                 <tr>
                     <td>Silk PLA dual (mini)</td>
                     <td>Contrast set (6×250g)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-dynta-contrast-mini.webp" width="48" height="48" alt="Dynta contrast dual-color silk mini bundle product photo">
+                            <a href="https://www.amazon.com/dp/B0H82JXWV8" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Dynta: Black-Red, Blue/Purple, Pink-Gold, Blue-Silver, Green-Purple, and more in pack</td>
                 </tr>
                 <tr>
                     <td>Silk PLA dual (mini)</td>
                     <td>Vibrant set (6×250g)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-dynta-vibrant-mini.webp" width="48" height="48" alt="Dynta vibrant dual-color silk mini bundle product photo">
+                            <a href="https://www.amazon.com/dp/B0H6HWJJH1" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Dynta: Red-Gold, Blue, Green, Blue-Green/Purple, Yellow, and more in pack</td>
                 </tr>
                 <tr>
                     <td>Silk PLA+ dual</td>
                     <td>Blue Silver</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-colourbing-blue-silver.webp" width="48" height="48" alt="Colourbing Blue Silver dual silk PLA+ product photo">
+                            <a href="https://www.amazon.com/dp/B0H698KZKR" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Colourbing, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk PLA triple</td>
                     <td>Blue / Purple / Red</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-3dhojor-triple-bpr.webp" width="48" height="48" alt="3DHoJor triple silk blue-purple-red product photo">
+                            <a href="https://www.amazon.com/dp/B0CRZ1VNXJ" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>3DHoJor; ordered 3×1 kg — first spool used up, second in use now</td>
                 </tr>
                 <tr>
                     <td>Silk Rainbow PLA</td>
                     <td>Blue–purple–magenta gradient</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-sunlu-rainbow-bpm.webp" width="48" height="48" alt="SUNLU silk rainbow blue-purple-magenta product photo">
+                            <a href="https://www.amazon.com/dp/B0DFC89KTK" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
+                    <td>SUNLU, 1 kg spool</td>
+                </tr>
+                <tr>
+                    <td>Silk Rainbow PLA</td>
+                    <td>Lilac Violet gradient</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-sunlu-lilac-violet.webp" width="48" height="48" alt="SUNLU silk rainbow lilac violet product photo">
+                            <a href="https://www.amazon.com/dp/B0GTV7D6B2" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>SUNLU, 1 kg spool</td>
                 </tr>
                 <tr>
                     <td>Silk Rainbow PLA</td>
                     <td>Candy (color-shift)</td>
+                    <td class="filament-preview-cell">
+                        <div class="filament-preview">
+                            <img src="images/filaments/amazon-kingroon-candy-rainbow.webp" width="48" height="48" alt="Kingroon Candy rainbow silk PLA product photo">
+                            <a href="https://www.amazon.com/dp/B0DFWF9S72" target="_blank" rel="noopener noreferrer">Amazon listing</a>
+                        </div>
+                    </td>
                     <td>Kingroon, 1 kg spool</td>
-                </tr>
-                <tr>
-                    <td>Silk Rainbow PLA</td>
-                    <td>Lilac Violet gradient</td>
-                    <td>SUNLU, 1 kg spool</td>
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
     <div class="section">
@@ -475,7 +738,7 @@
         <h2>Example Prints</h2>
         <p class="album-note">
             <strong>More photos:</strong> Full-resolution examples live in Stardust’s
-            <a href="https://photos.google.com/share/AF1QipN06kPfYGlqKE59n1pAeomp-BYkxcIWadZgd5iHRfhJf0Q2m8UU2mFKx2NFgnHTWQ?key=aXNkVTQ3QlFYMktLRlFNbDh1cEtJdElRTHp3VWRB" target="_blank" rel="noopener">Google Photos album</a>.
+            <a href="https://photos.google.com/share/AF1QipN06kPfYGlqKE59n1pAeomp-BYkxcIWadZgd5iHRfhJf0Q2m8UU2mFKx2NFgnHTWQ?key=aXNkVTQ3QlFYMktLRlFNbDh1cEtJdElRTHp3VWRB" target="_blank" rel="noopener noreferrer">Google Photos album</a>.
             Site thumbnails below are placeholders until those images are added to the repo.
         </p>
         <div class="gallery">
@@ -490,7 +753,7 @@
 
     <div class="section" style="text-align: center;">
         <h2>Ready?</h2>
-        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener">Request via WhatsApp</a>
+        <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" class="btn" target="_blank" rel="noopener noreferrer">Request via WhatsApp</a>
     </div>
 
 </body>
