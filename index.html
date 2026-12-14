@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wisdom Family — Stardust Wisdom’s neighborhood Little Free Library, plant exchange, and Crafted with Wisdom 3D printing.">
+    <title>Wisdom Family — Stardust Wisdom</title>
+    <link rel="canonical" href="https://wisdomfamily.org/">
+    <style>
+        :root {
+            --ink: #333;
+            --paper: #fdfbf7;
+            --library-green: #2c5e3b;
+            --craft-blue: #2d4a6f;
+            --card-bg: #ffffff;
+            --shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --whatsapp: #25D366;
+            --whatsapp-hover: #128C7E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--paper);
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            position: static;
+            width: auto;
+            height: auto;
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            background: var(--craft-blue);
+            color: #fff;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            color: var(--craft-blue);
+            font-size: clamp(1.5rem, 4vw, 1.85rem);
+            margin: 0 0 8px;
+            line-height: 1.25;
+        }
+
+        .tagline {
+            margin: 0;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .byline {
+            margin: 12px 0 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        main nav {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hub-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .hub-card h2 {
+            margin: 0 0 10px;
+            font-size: 1.25rem;
+        }
+
+        .hub-card--library h2 {
+            color: var(--library-green);
+        }
+
+        .hub-card--craft h2 {
+            color: var(--craft-blue);
+        }
+
+        .hub-card p {
+            margin: 0 0 14px;
+        }
+
+        .hub-card img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--whatsapp);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .btn:hover {
+            background-color: var(--whatsapp-hover);
+        }
+
+        .btn--library {
+            background-color: var(--library-green);
+        }
+
+        .btn--library:hover {
+            background-color: #1f4229;
+        }
+
+        .btn--craft {
+            background-color: var(--craft-blue);
+        }
+
+        .btn--craft:hover {
+            background-color: #1e3550;
+        }
+
+        a:focus-visible,
+        .btn:focus-visible {
+            outline: 3px solid #e6c84a;
+            outline-offset: 2px;
+        }
+
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        footer a {
+            color: var(--craft-blue);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Wisdom Family</h1>
+        <p class="tagline">Books, plants, and prints — shared with neighbors.</p>
+        <p class="byline">Hosted by <strong>Stardust Wisdom</strong></p>
+    </header>
+
+    <main id="main-content">
+        <nav aria-label="Wisdom Family sites">
+            <article class="hub-card hub-card--library">
+                <h2>Little Free Library &amp; Plant Exchange</h2>
+                <img src="littlefreelibrary/plantexchange/images/succulent-20.jpg" width="600" height="400" alt="Tray of succulent starters at the neighborhood plant exchange">
+                <p>Take or leave books, cuttings, seeds, and starter plants. Browse the plant care guide and join the neighborhood WhatsApp community.</p>
+                <a class="btn btn--library" href="/littlefreelibrary/">Visit the library hub</a>
+            </article>
+
+            <article class="hub-card hub-card--craft">
+                <h2>Crafted with Wisdom — 3D Printing</h2>
+                <img src="craftedwithwisdom/images/placeholder-01.svg" width="800" height="500" alt="Placeholder showing where a photo of a finished 3D print will appear">
+                <p>Custom prints from a neighbor with a Bambu Lab printer — figures, trinkets, organizers, and licensed designs. Request a quote from Stardust before anything runs.</p>
+                <a class="btn btn--craft" href="/craftedwithwisdom/">Explore Crafted with Wisdom</a>
+            </article>
+        </nav>
+    </main>
+
+    <footer>
+        <p>Questions? Join the <a href="https://chat.whatsapp.com/IIJBZcZDzvm4aAaLiQtuL3" target="_blank" rel="noopener noreferrer">neighborhood WhatsApp group</a>.</p>
+    </footer>
+</body>
+</html>
