@@ -1,0 +1,353 @@
+[
+  {
+    "material": "PLA Basic",
+    "color": "Maroon Red",
+    "image": "images/filaments/bambu-pla-basic-maroon-red.webp",
+    "imageAlt": "Bambu PLA Basic Maroon Red color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Red",
+    "image": "images/filaments/bambu-pla-basic-red.webp",
+    "imageAlt": "Bambu PLA Basic Red color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Orange",
+    "image": "images/filaments/bambu-pla-basic-orange.webp",
+    "imageAlt": "Bambu PLA Basic Orange color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Yellow",
+    "image": "images/filaments/bambu-pla-basic-yellow.webp",
+    "imageAlt": "Bambu PLA Basic Yellow color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Bambu Green",
+    "image": "images/filaments/bambu-pla-basic-bambu-green.webp",
+    "imageAlt": "Bambu PLA Basic Bambu Green color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Mistletoe Green",
+    "image": "images/filaments/bambu-pla-basic-mistletoe-green.webp",
+    "imageAlt": "Bambu PLA Basic Mistletoe Green color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Turquoise",
+    "image": "images/filaments/bambu-pla-basic-turquoise.webp",
+    "imageAlt": "Bambu PLA Basic Turquoise color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Blue",
+    "image": "images/filaments/bambu-pla-basic-blue.webp",
+    "imageAlt": "Bambu PLA Basic Blue color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Cobalt Blue",
+    "image": "images/filaments/bambu-pla-basic-cobalt-blue.webp",
+    "imageAlt": "Bambu PLA Basic Cobalt Blue color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Indigo Purple",
+    "image": "images/filaments/bambu-pla-basic-indigo-purple.webp",
+    "imageAlt": "Bambu PLA Basic Indigo Purple color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Purple",
+    "image": "images/filaments/bambu-pla-basic-purple.webp",
+    "imageAlt": "Bambu PLA Basic Purple color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Hot Pink",
+    "image": "images/filaments/bambu-pla-basic-hot-pink.webp",
+    "imageAlt": "Bambu PLA Basic Hot Pink color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Brown",
+    "image": "images/filaments/bambu-pla-basic-brown.webp",
+    "imageAlt": "Bambu PLA Basic Brown color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Cocoa Brown",
+    "image": "images/filaments/bambu-pla-basic-cocoa-brown.webp",
+    "imageAlt": "Bambu PLA Basic Cocoa Brown color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Jade White",
+    "image": "images/filaments/bambu-pla-basic-jade-white.webp",
+    "imageAlt": "Bambu PLA Basic Jade White color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg with spool; refill also on hand"
+  },
+  {
+    "material": "PLA Basic",
+    "color": "Black",
+    "image": "images/filaments/bambu-pla-basic-black.webp",
+    "imageAlt": "Bambu PLA Basic Black color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-basic-filament",
+    "linkText": "Bambu store",
+    "notes": "1 kg with spool; refill also on hand"
+  },
+  {
+    "material": "PLA Matte",
+    "color": "Marine Blue",
+    "image": "images/filaments/bambu-pla-matte-marine-blue.webp",
+    "imageAlt": "Bambu PLA Matte Marine Blue color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-matte",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Silk+",
+    "color": "Gold",
+    "image": "images/filaments/bambu-pla-silk-plus-gold.webp",
+    "imageAlt": "Bambu PLA Silk+ Gold color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-silk-upgrade",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Silk+",
+    "color": "Blue",
+    "image": "images/filaments/bambu-pla-silk-plus-blue.webp",
+    "imageAlt": "Bambu PLA Silk+ Blue color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-silk-upgrade",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Silk+",
+    "color": "Purple",
+    "image": "images/filaments/bambu-pla-silk-plus-purple.webp",
+    "imageAlt": "Bambu PLA Silk+ Purple color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-silk-upgrade",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PLA Glow",
+    "color": "Glow Blue",
+    "image": "images/filaments/bambu-pla-glow-glow-blue.webp",
+    "imageAlt": "Bambu PLA Glow Blue color swatch",
+    "link": "https://us.store.bambulab.com/products/pla-glow",
+    "linkText": "Bambu store",
+    "notes": "1 kg, with spool"
+  },
+  {
+    "material": "PETG Translucent",
+    "color": "Light Blue",
+    "image": "images/filaments/bambu-petg-translucent-light-blue.webp",
+    "imageAlt": "Bambu PETG Translucent Light Blue color swatch",
+    "link": "https://us.store.bambulab.com/products/petg-translucent",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "PETG Translucent",
+    "color": "Purple",
+    "image": "images/filaments/bambu-petg-translucent-purple.webp",
+    "imageAlt": "Bambu PETG Translucent Purple color swatch",
+    "link": "https://us.store.bambulab.com/products/petg-translucent",
+    "linkText": "Bambu store",
+    "notes": "1 kg refill"
+  },
+  {
+    "material": "Glitter PLA rainbow",
+    "color": "Blue / Purple / Pink / Black",
+    "image": "images/filaments/amazon-epelay-glitter-rainbow.webp",
+    "imageAlt": "Epelay glitter rainbow PLA product photo",
+    "link": "https://www.amazon.com/dp/B0G1M62JXM",
+    "linkText": "Amazon listing",
+    "notes": "Epelay, 1 kg"
+  },
+  {
+    "material": "Rainbow PETG",
+    "color": "Translucent blue / purple / pink",
+    "image": "images/filaments/amazon-stronghero-rainbow-petg.webp",
+    "imageAlt": "Stronghero3D translucent rainbow PETG product photo",
+    "link": "https://www.amazon.com/dp/B0FCBQBF6N",
+    "linkText": "Amazon listing",
+    "notes": "Stronghero3D, 1 kg spool"
+  },
+  {
+    "material": "Sparkle HS PLA",
+    "color": "Aurora Green",
+    "image": "images/filaments/amazon-creator-aurora-green.webp",
+    "imageAlt": "Creator Aurora Green sparkle PLA product photo",
+    "link": "https://www.amazon.com/dp/B0DPYN478M",
+    "linkText": "Amazon listing",
+    "notes": "Creator, glitter, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA",
+    "color": "Red",
+    "image": "images/filaments/amazon-3dhojor-silk-red.webp",
+    "imageAlt": "3DHoJor Silk PLA Red product photo",
+    "link": "https://www.amazon.com/dp/B0D5M28B4W",
+    "linkText": "Amazon listing",
+    "notes": "3DHoJor, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA",
+    "color": "Purple Chrome",
+    "image": "images/filaments/amazon-overture-purple-chrome.webp",
+    "imageAlt": "Overture Silk PLA Purple Chrome product photo",
+    "link": "https://www.amazon.com/dp/B0FBWMH7SX",
+    "linkText": "Amazon listing",
+    "notes": "Overture, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA",
+    "color": "Metallic Silver",
+    "image": "images/filaments/amazon-giantarm-silk-silver.webp",
+    "imageAlt": "GIANTARM Silk PLA Metallic Silver product photo",
+    "link": "https://www.amazon.com/dp/B08VS41SDQ",
+    "linkText": "Amazon listing",
+    "notes": "GIANTARM, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA dual",
+    "color": "Red / Green",
+    "image": "images/filaments/amazon-aicopyto-dual-red-green.webp",
+    "imageAlt": "AICOPYTO dual silk red-green product photo",
+    "link": "https://www.amazon.com/dp/B0DM7Q9731",
+    "linkText": "Amazon listing",
+    "notes": "AICOPYTO, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA dual",
+    "color": "Black / Green",
+    "image": "images/filaments/amazon-3dhojor-dual-black-green.webp",
+    "imageAlt": "3DHoJor dual silk black-green product photo",
+    "link": "https://www.amazon.com/dp/B0CRZ1FSMW",
+    "linkText": "Amazon listing",
+    "notes": "3DHoJor, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA dual (mini)",
+    "color": "Dual-color set (4×200g)",
+    "image": "images/filaments/amazon-amolen-dual-mini.webp",
+    "imageAlt": "AMOLEN dual-color silk mini bundle product photo",
+    "link": "https://www.amazon.com/dp/B0CPL9R2R8",
+    "linkText": "Amazon listing",
+    "notes": "AMOLEN shiny dual-color bundle"
+  },
+  {
+    "material": "Silk PLA dual (mini)",
+    "color": "Contrast set (6×250g)",
+    "image": "images/filaments/amazon-dynta-contrast-mini.webp",
+    "imageAlt": "Dynta contrast dual-color silk mini bundle product photo",
+    "link": "https://www.amazon.com/dp/B0H82JXWV8",
+    "linkText": "Amazon listing",
+    "notes": "Dynta: Black-Red, Blue/Purple, Pink-Gold, Blue-Silver, Green-Purple, and more in pack"
+  },
+  {
+    "material": "Silk PLA dual (mini)",
+    "color": "Vibrant set (6×250g)",
+    "image": "images/filaments/amazon-dynta-vibrant-mini.webp",
+    "imageAlt": "Dynta vibrant dual-color silk mini bundle product photo",
+    "link": "https://www.amazon.com/dp/B0H6HWJJH1",
+    "linkText": "Amazon listing",
+    "notes": "Dynta: Red-Gold, Blue, Green, Blue-Green/Purple, Yellow, and more in pack"
+  },
+  {
+    "material": "Silk PLA+ dual",
+    "color": "Blue Silver",
+    "image": "images/filaments/amazon-colourbing-blue-silver.webp",
+    "imageAlt": "Colourbing Blue Silver dual silk PLA+ product photo",
+    "link": "https://www.amazon.com/dp/B0H698KZKR",
+    "linkText": "Amazon listing",
+    "notes": "Colourbing, 1 kg spool"
+  },
+  {
+    "material": "Silk PLA triple",
+    "color": "Blue / Purple / Red",
+    "image": "images/filaments/amazon-3dhojor-triple-bpr.webp",
+    "imageAlt": "3DHoJor triple silk blue-purple-red product photo",
+    "link": "https://www.amazon.com/dp/B0CRZ1VNXJ",
+    "linkText": "Amazon listing",
+    "notes": "3DHoJor; ordered 3×1 kg — first spool used up, second in use now"
+  },
+  {
+    "material": "Silk Rainbow PLA",
+    "color": "Blue–purple–magenta gradient",
+    "image": "images/filaments/amazon-sunlu-rainbow-bpm.webp",
+    "imageAlt": "SUNLU silk rainbow blue-purple-magenta product photo",
+    "link": "https://www.amazon.com/dp/B0DFC89KTK",
+    "linkText": "Amazon listing",
+    "notes": "SUNLU, 1 kg spool"
+  },
+  {
+    "material": "Silk Rainbow PLA",
+    "color": "Lilac Violet gradient",
+    "image": "images/filaments/amazon-sunlu-lilac-violet.webp",
+    "imageAlt": "SUNLU silk rainbow lilac violet product photo",
+    "link": "https://www.amazon.com/dp/B0GTV7D6B2",
+    "linkText": "Amazon listing",
+    "notes": "SUNLU, 1 kg spool"
+  },
+  {
+    "material": "Silk Rainbow PLA",
+    "color": "Candy (color-shift)",
+    "image": "images/filaments/amazon-kingroon-candy-rainbow.webp",
+    "imageAlt": "Kingroon Candy rainbow silk PLA product photo",
+    "link": "https://www.amazon.com/dp/B0DFWF9S72",
+    "linkText": "Amazon listing",
+    "notes": "Kingroon, 1 kg spool"
+  }
+]

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materials &amp; colors on hand — Crafted with Wisdom</title>
+    <link rel="canonical" href="https://wisdomfamily.org/craftedwithwisdom/materials.html">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fdfbf7;
+        }
+        h1, h2 {
+            color: #2d4a6f;
+        }
+        h1 {
+            text-align: center;
+        }
+        .section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .back-link {
+            margin-bottom: 20px;
+        }
+        .back-link a {
+            color: #2d4a6f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #2d4a6f;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #1e3550;
+        }
+        .inventory-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 12px;
+        }
+        .inventory-table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .inventory-table th,
+        .inventory-table td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        .inventory-table th {
+            color: #2d4a6f;
+            font-weight: bold;
+            background: #f4f6f8;
+        }
+        .inventory-table tr:last-child td {
+            border-bottom: none;
+        }
+        .filament-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filament-preview img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            background: #fff;
+        }
+        .filament-preview a {
+            color: #2d4a6f;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .inventory-note {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        .load-error {
+            color: #7a1f1f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-link">
+        <a href="index.html">← Crafted with Wisdom</a>
+        &nbsp;·&nbsp;
+        <a href="/littlefreelibrary/">Little Free Library</a>
+    </div>
+
+    <h1>Materials &amp; colors on hand</h1>
+    <p style="text-align: center;"><em>Filament Stardust keeps in stock for neighborhood prints.</em></p>
+
+    <div class="section">
+        <p class="inventory-note">Current stock (updated as spools change). Pick from this list when you request a print, or use the <a href="index.html#licensed-order">licensed print order form</a> for list prices in these colors.</p>
+        <p id="materials-load-status" class="inventory-note" hidden></p>
+        <div class="inventory-scroll">
+            <table class="inventory-table" aria-label="Filament inventory on hand">
+                <thead>
+                    <tr>
+                        <th scope="col">Material</th>
+                        <th scope="col">Color / finish</th>
+                        <th scope="col">See color</th>
+                        <th scope="col">Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="materials-tbody">
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top: 16px;"><a href="index.html#licensed-order" class="btn">Order licensed prints</a></p>
+    </div>
+
+    <script src="materials-inventory.js"></script>
+    <script>
+    (function () {
+        var tbody = document.getElementById("materials-tbody");
+        var status = document.getElementById("materials-load-status");
+        MaterialsInventory.loadMaterials().then(function (items) {
+            MaterialsInventory.renderInventoryTable(tbody, items);
+        }).catch(function () {
+            status.hidden = false;
+            status.className = "load-error";
+            status.textContent = "Could not load inventory data. Try refreshing, or message Stardust for current colors.";
+        });
+    })();
+    </script>
+
+</body>
+</html>
