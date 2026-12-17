@@ -254,14 +254,14 @@
     <p style="text-align: center;"><em>Fixed list prices for models Stardust can sell from <strong>horseman3000</strong> and <strong>Toddy’s Trinkets</strong>.</em></p>
 
     <div class="section">
-        <p>Pick a model below (photos are examples — your color comes from <a href="materials.html">filament on hand</a>). Totals update as you choose; copy or send the summary when you are ready.</p>
+        <p>Pick a model below (photos are examples — your color comes from <a href="materials.html">filament on hand</a>). Totals update as you choose; copy or send the summary when you are ready. <strong>Pickup only</strong> for now — no delivery.</p>
 
         <form class="order-form" id="licensed-order-form" action="#" method="get" novalidate>
             <label for="order-name">Your name</label>
             <input type="text" id="order-name" name="name" autocomplete="name" required>
 
             <label for="order-contact">Email or phone</label>
-            <input type="text" id="order-contact" name="contact" autocomplete="email" required placeholder="So Stardust can confirm pickup or delivery">
+            <input type="text" id="order-contact" name="contact" autocomplete="email" required placeholder="So Stardust can confirm pickup details">
 
             <fieldset class="model-picker-fieldset">
                 <legend>Model</legend>
@@ -293,7 +293,7 @@
             </label>
 
             <label for="order-notes">Notes <span class="field-hint">(optional)</span></label>
-            <textarea id="order-notes" name="notes" placeholder="Pickup preference, second color for dual prints, etc."></textarea>
+            <textarea id="order-notes" name="notes" placeholder="When you’d like to pick up, second color for dual prints, etc."></textarea>
 
             <div class="price-box" aria-live="polite">
                 <div class="total" id="order-total-display">Estimated total: —</div>
