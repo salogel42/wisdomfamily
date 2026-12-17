@@ -18,19 +18,48 @@
         });
     }
 
-    function appendFilamentOptions(selectEl, items) {
+    function filamentKey(material, color) {
+        return material + "|" + color;
+    }
+
+    function appendFilamentOptions(selectEl, items, config) {
+        config = config || {};
+        var preprintStock = config.preprintStock || {};
         items.forEach(function (item) {
             var material = item.material;
             var color = item.color;
             var addon = filamentAddon(material);
+            var key = filamentKey(material, color);
+            var stockCount = preprintStock[key];
+            var label = material + " — " + color + (addon ? " (+$" + addon + ")" : "");
+            if (stockCount > 0) {
+                label += " — In stock (" + stockCount + ")";
+            }
             var opt = document.createElement("option");
-            opt.value = material + "|" + color;
-            opt.textContent = material + " — " + color + (addon ? " (+$" + addon + ")" : "");
+            opt.value = key;
+            opt.textContent = label;
             opt.setAttribute("data-material", material);
             opt.setAttribute("data-color", color);
             opt.setAttribute("data-addon", String(addon));
+            if (stockCount > 0) {
+                opt.setAttribute("data-preprint-stock", String(stockCount));
+            }
             selectEl.appendChild(opt);
         });
+    }
+
+    function rebuildFilamentOptions(selectEl, items, config) {
+        var keepValue = selectEl.value;
+        while (selectEl.options.length > 1) {
+            selectEl.remove(1);
+        }
+        appendFilamentOptions(selectEl, items, config);
+        if (keepValue) {
+            selectEl.value = keepValue;
+            if (selectEl.value !== keepValue) {
+                selectEl.selectedIndex = 0;
+            }
+        }
     }
 
     function renderInventoryTable(tbodyEl, items) {
@@ -78,7 +107,9 @@
     global.MaterialsInventory = {
         loadMaterials: loadMaterials,
         filamentAddon: filamentAddon,
+        filamentKey: filamentKey,
         appendFilamentOptions: appendFilamentOptions,
+        rebuildFilamentOptions: rebuildFilamentOptions,
         renderInventoryTable: renderInventoryTable
     };
 })(typeof window !== "undefined" ? window : this);

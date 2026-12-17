@@ -1,0 +1,33 @@
+{
+  "_comment": "Pre-printed finished pieces for licensed-order.html. Each row must use material+color that matches a row in materials.json (for pricing). Edit count after sales; set count to 0 to hide the in-stock label.",
+  "items": [
+    {
+      "model": "hm-small",
+      "variant": "purple / blue / pink",
+      "material": "Rainbow PETG",
+      "color": "Translucent blue / purple / pink",
+      "count": 3
+    },
+    {
+      "model": "hm-small",
+      "variant": "rainbow",
+      "material": "Silk Rainbow PLA",
+      "color": "Candy (color-shift)",
+      "count": 3
+    },
+    {
+      "model": "hm-small",
+      "variant": "green / yellow",
+      "material": "Silk PLA dual (mini)",
+      "color": "Vibrant set (6×250g)",
+      "count": 4
+    },
+    {
+      "model": "hm-small",
+      "variant": "red / green",
+      "material": "Silk PLA dual",
+      "color": "Red / Green",
+      "count": 4
+    }
+  ]
+}

@@ -53,6 +53,8 @@
 
     var SUPPORTS_FEE = 3;
     var SOURCE_PAGE = "wisdomfamily.org/craftedwithwisdom/licensed-order.html";
+    var materialsItems = null;
+    var preprintStockRows = null;
 
     function smallSpinnerSubtotal(qty, unitBase, addon) {
         if (qty <= 0) { return 0; }
@@ -113,11 +115,55 @@
         var sel = document.getElementById("order-filament");
         var opt = sel.options[sel.selectedIndex];
         if (!opt || !opt.value) { return null; }
+        var preprint = opt.getAttribute("data-preprint-stock");
         return {
             material: opt.getAttribute("data-material"),
             color: opt.getAttribute("data-color"),
-            addon: parseInt(opt.getAttribute("data-addon"), 10) || 0
+            addon: parseInt(opt.getAttribute("data-addon"), 10) || 0,
+            preprintStock: preprint ? parseInt(preprint, 10) : 0
         };
+    }
+
+    function loadPreprintStock() {
+        return fetch("preprint-stock.json").then(function (res) {
+            if (!res.ok) { throw new Error("HTTP " + res.status); }
+            return res.json();
+        }).then(function (data) {
+            return data.items || [];
+        }).catch(function () {
+            return [];
+        });
+    }
+
+    function preprintStockMapForModel(modelId) {
+        var map = {};
+        if (!modelId || !preprintStockRows) { return map; }
+        preprintStockRows.forEach(function (row) {
+            if (row.model !== modelId || !row.count) { return; }
+            var key = MaterialsInventory.filamentKey(row.material, row.color);
+            map[key] = row.count;
+        });
+        return map;
+    }
+
+    function refreshFilamentDropdown() {
+        if (!materialsItems) { return; }
+        var sel = document.getElementById("order-filament");
+        var model = selectedModel();
+        var stockMap = preprintStockMapForModel(model ? model.id : "");
+        MaterialsInventory.rebuildFilamentOptions(sel, materialsItems, {
+            preprintStock: stockMap
+        });
+        var hint = document.getElementById("filament-stock-hint");
+        if (hint) {
+            if (model && model.id === "hm-small" && Object.keys(stockMap).length) {
+                hint.hidden = false;
+                hint.textContent = "Some filament choices show pre-printed small horseman spinners ready now; Stardust confirms before pickup.";
+            } else {
+                hint.hidden = true;
+                hint.textContent = "";
+            }
+        }
     }
 
     function buildSummary() {
@@ -141,6 +187,11 @@
         ];
         if (model.needsUrl && modelUrl) {
             lines.push("MakerWorld link: " + modelUrl);
+        }
+        if (fil.preprintStock) {
+            lines.push(
+                "Pre-printed stock: up to " + fil.preprintStock + " ready in this color (first come, first served)"
+            );
         }
         lines.push(
             "Filament: " + fil.material + " — " + fil.color,
@@ -178,7 +229,10 @@
         var price = computePrice(model, qty, fil.addon, supports);
         totalEl.textContent = "Estimated total: " + formatMoney(price.total);
         var addonNote = fil.addon ? " (+$" + fil.addon + "/pc " + fil.material + ")" : " (no filament surcharge for PLA Basic)";
-        breakdownEl.textContent = price.detail + addonNote;
+        var stockNote = fil.preprintStock
+            ? " " + Math.min(fil.preprintStock, qty) + " could ship from pre-printed stock (" + fil.preprintStock + " on hand)."
+            : "";
+        breakdownEl.textContent = price.detail + addonNote + stockNote;
     }
 
     function buildModelPicker() {
@@ -231,6 +285,7 @@
         var id = selectedModelId();
         var sel = document.getElementById("order-model");
         if (sel && id) { sel.value = id; }
+        refreshFilamentDropdown();
         toggleModelUrl();
         refreshPricing();
         updateMailLinks();
@@ -238,8 +293,16 @@
 
     function populateFilaments() {
         var sel = document.getElementById("order-filament");
-        MaterialsInventory.loadMaterials().then(function (items) {
-            MaterialsInventory.appendFilamentOptions(sel, items);
+        Promise.all([
+            MaterialsInventory.loadMaterials(),
+            loadPreprintStock()
+        ]).then(function (results) {
+            materialsItems = results[0];
+            preprintStockRows = results[1];
+            MaterialsInventory.appendFilamentOptions(sel, materialsItems, {
+                preprintStock: preprintStockMapForModel(selectedModelId())
+            });
+            refreshFilamentDropdown();
             refreshPricing();
         }).catch(function () {
             setStatus("Could not load filament list — refresh the page or see materials.html.");
