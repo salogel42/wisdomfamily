@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order licensed prints — Crafted with Wisdom</title>
+    <link rel="canonical" href="https://wisdomfamily.org/craftedwithwisdom/licensed-order.html">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fdfbf7;
+        }
+        h1, h2 {
+            color: #2d4a6f;
+        }
+        h1 {
+            text-align: center;
+        }
+        .section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .back-link {
+            margin-bottom: 20px;
+        }
+        .back-link a {
+            color: #2d4a6f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #128C7E;
+        }
+        .btn-secondary {
+            background-color: #2d4a6f;
+        }
+        .btn-secondary:hover {
+            background-color: #1e3550;
+        }
+        .order-form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 4px;
+            color: #2d4a6f;
+        }
+        .order-form input[type="text"],
+        .order-form input[type="email"],
+        .order-form input[type="tel"],
+        .order-form input[type="number"],
+        .order-form input[type="url"],
+        .order-form select,
+        .order-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid #c5d8f0;
+            border-radius: 6px;
+            font: inherit;
+        }
+        .order-form textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+        .order-form .field-hint {
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+        .price-box {
+            background: #e8f0fa;
+            border: 1px solid #c5d8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 16px 0;
+        }
+        .price-box .total {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #2d4a6f;
+        }
+        .price-box .breakdown {
+            font-size: 0.95rem;
+            color: #444;
+            margin-top: 6px;
+        }
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .order-actions button,
+        .order-actions a.btn-form {
+            border: none;
+            cursor: pointer;
+            font: inherit;
+        }
+        .btn-form {
+            display: inline-block;
+            background-color: #2d4a6f;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-form:hover {
+            background-color: #1e3550;
+        }
+        .btn-form-secondary {
+            background-color: #5a6f85;
+        }
+        .btn-form-secondary:hover {
+            background-color: #4a5d70;
+        }
+        .order-status {
+            min-height: 1.4em;
+            font-size: 0.95rem;
+            color: #2c5e3b;
+            margin-top: 10px;
+        }
+        .order-form .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 14px;
+            font-weight: normal;
+        }
+        .order-form .checkbox-row input {
+            width: auto;
+            margin-top: 4px;
+        }
+        #model-url-wrap[hidden] {
+            display: none;
+        }
+        .model-picker-fieldset {
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+        .model-picker-fieldset legend {
+            font-weight: bold;
+            color: #2d4a6f;
+            margin-bottom: 10px;
+            padding: 0;
+        }
+        .model-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+            gap: 10px;
+        }
+        .model-picker-card {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            border: 2px solid #c5d8f0;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            background: #fafcff;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .model-picker-card:hover {
+            border-color: #2d4a6f;
+        }
+        .model-picker-card:focus-within {
+            outline: 2px solid #2d4a6f;
+            outline-offset: 2px;
+        }
+        .model-picker-card input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        .model-picker-card:has(input:checked) {
+            border-color: #2d4a6f;
+            box-shadow: 0 0 0 1px #2d4a6f;
+            background: #e8f0fa;
+        }
+        .model-picker-figure {
+            display: block;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #e8ecef;
+            margin-bottom: 8px;
+        }
+        .model-picker-figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .model-thumb--hm-small .model-picker-figure img {
+            object-position: 62% 78%;
+        }
+        .model-thumb--hm-medium .model-picker-figure img {
+            object-position: 36% 38%;
+        }
+        .model-picker-label {
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #333;
+            font-weight: normal;
+            text-align: center;
+        }
+        .model-select-fallback {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-link">
+        <a href="index.html">← Crafted with Wisdom</a>
+        &nbsp;·&nbsp;
+        <a href="materials.html">Materials on hand</a>
+        &nbsp;·&nbsp;
+        <a href="/littlefreelibrary/">Little Free Library</a>
+    </div>
+
+    <h1>Order Licensed Prints</h1>
+    <p style="text-align: center;"><em>Fixed list prices for models Stardust can sell from <strong>horseman3000</strong> and <strong>Toddy’s Trinkets</strong>.</em></p>
+
+    <div class="section">
+        <p>Pick a model below (photos are examples — your color comes from <a href="materials.html">filament on hand</a>). Totals update as you choose; copy or send the summary when you are ready.</p>
+
+        <form class="order-form" id="licensed-order-form" action="#" method="get" novalidate>
+            <label for="order-name">Your name</label>
+            <input type="text" id="order-name" name="name" autocomplete="name" required>
+
+            <label for="order-contact">Email or phone</label>
+            <input type="text" id="order-contact" name="contact" autocomplete="email" required placeholder="So Stardust can confirm pickup or delivery">
+
+            <fieldset class="model-picker-fieldset">
+                <legend>Model</legend>
+                <div class="model-picker-grid" id="model-picker-grid" role="presentation"></div>
+                <select id="order-model" name="model" class="model-select-fallback" required aria-hidden="true" tabindex="-1">
+                    <option value="">Choose a model…</option>
+                </select>
+                <p class="field-hint">Catalog options need a MakerWorld link — other picks use the names above.</p>
+            </fieldset>
+
+            <div id="model-url-wrap" hidden>
+                <label for="order-model-url">MakerWorld model link</label>
+                <input type="url" id="order-model-url" name="modelUrl" placeholder="https://makerworld.com/en/models/…">
+                <p class="field-hint">Paste the exact listing you want. Stardust confirms it is licensed for resale before printing.</p>
+            </div>
+
+            <label for="order-filament">Filament (from current stock)</label>
+            <select id="order-filament" name="filament" required>
+                <option value="">Choose material and color…</option>
+            </select>
+
+            <label for="order-qty">Quantity</label>
+            <input type="number" id="order-qty" name="qty" min="1" max="99" value="1" required>
+
+            <label class="checkbox-row" for="order-supports">
+                <input type="checkbox" id="order-supports" name="supportRemoval">
+                <span>Add support removal and cleanup (+$3 per order)</span>
+            </label>
+
+            <label for="order-notes">Notes <span class="field-hint">(optional)</span></label>
+            <textarea id="order-notes" name="notes" placeholder="Pickup preference, second color for dual prints, etc."></textarea>
+
+            <div class="price-box" aria-live="polite">
+                <div class="total" id="order-total-display">Estimated total: —</div>
+                <div class="breakdown" id="order-price-breakdown">Choose a model and filament to see the breakdown.</div>
+            </div>
+
+            <div class="order-actions">
+                <button type="button" class="btn-form" id="order-copy-btn">Copy order summary</button>
+                <a class="btn-form btn-form-secondary" id="order-email-btn" href="#">Email order to Stardust</a>
+                <a class="btn" id="order-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+            </div>
+            <p class="order-status" id="order-status" role="status"></p>
+            <p class="field-hint">Nothing is sent automatically — copy or open your email/WhatsApp app with the summary filled in. Stardust confirms stock and timing before printing.</p>
+        </form>
+    </div>
+
+    <script src="materials-inventory.js"></script>
+    <script src="licensed-order.js"></script>
+    <script>
+    LicensedOrder.init();
+    </script>
+
+</body>
+</html>
