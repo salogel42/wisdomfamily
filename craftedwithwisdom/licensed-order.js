@@ -182,6 +182,7 @@
             "",
             "Name: " + name,
             "Contact: " + contact,
+            "Fulfillment: pickup only (no delivery)",
             "Model: " + model.label,
             "Designer: " + model.designer
         ];
@@ -230,7 +231,7 @@
         totalEl.textContent = "Estimated total: " + formatMoney(price.total);
         var addonNote = fil.addon ? " (+$" + fil.addon + "/pc " + fil.material + ")" : " (no filament surcharge for PLA Basic)";
         var stockNote = fil.preprintStock
-            ? " " + Math.min(fil.preprintStock, qty) + " could ship from pre-printed stock (" + fil.preprintStock + " on hand)."
+            ? " " + Math.min(fil.preprintStock, qty) + " may be ready from pre-printed stock (" + fil.preprintStock + " on hand) for pickup."
             : "";
         breakdownEl.textContent = price.detail + addonNote + stockNote;
     }
