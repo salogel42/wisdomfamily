@@ -2,6 +2,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 Redirect 301 /whatsapp /littlefreelibrary/index.html
+Redirect 301 /lfl /littlefreelibrary/
+Redirect 301 /lfl/ /littlefreelibrary/
+Redirect 301 /LFL /littlefreelibrary/
+Redirect 301 /LFL/ /littlefreelibrary/
 Redirect 301 /pe /littlefreelibrary/plantexchange/
 Redirect 301 /pe/ /littlefreelibrary/plantexchange/
 Redirect 301 /PE /littlefreelibrary/plantexchange/
