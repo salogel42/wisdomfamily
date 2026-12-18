@@ -139,6 +139,23 @@
             color: #2c5e3b;
             margin-top: 10px;
         }
+        .order-sheet-toast {
+            min-height: 1.4em;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .order-sheet-toast--ok {
+            color: #2c5e3b;
+        }
+        .order-sheet-toast--err {
+            color: #8b2e2e;
+        }
+        .btn-form-primary {
+            background-color: #1a6b3c;
+        }
+        .btn-form-primary:hover {
+            background-color: #145530;
+        }
         .order-form .checkbox-row {
             display: flex;
             align-items: flex-start;
@@ -299,12 +316,13 @@
             </div>
 
             <div class="order-actions">
-                <button type="button" class="btn-form" id="order-copy-btn">Copy order summary</button>
+                <button type="button" class="btn-form btn-form-primary" id="order-log-btn">Log order</button>
                 <a class="btn-form btn-form-secondary" id="order-email-btn" href="#">Email order to Stardust</a>
                 <a class="btn" id="order-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
             </div>
             <p class="order-status" id="order-status" role="status"></p>
-            <p class="field-hint">Nothing is sent automatically — copy or open your email/WhatsApp app with the summary filled in. Stardust confirms stock and timing before printing.</p>
+            <p class="order-sheet-toast" id="order-sheet-toast" role="status" aria-live="polite"></p>
+            <p class="field-hint" id="order-logging-hint">Log order copies the summary and can append a row to Stardust’s order spreadsheet when configured. Email and WhatsApp open your apps with the text filled in. Stardust confirms stock and timing before printing.</p>
         </form>
     </div>
 

@@ -7,6 +7,7 @@
     var SOURCE_PAGE = "wisdomfamily.org/craftedwithwisdom/licensed-order.html";
     var materialsItems = null;
     var preprintStockRows = null;
+    var orderLoggingConfig = { sheetsWebhookUrl: "" };
 
     function smallSpinnerSubtotal(qty, unitBase, addon) {
         if (qty <= 0) { return 0; }
@@ -84,6 +85,37 @@
             MODELS = data.items || [];
             return MODELS;
         });
+    }
+
+    function loadOrderLoggingConfig() {
+        return fetch("order-logging.json").then(function (res) {
+            if (!res.ok) { throw new Error("HTTP " + res.status); }
+            return res.json();
+        }).then(function (data) {
+            orderLoggingConfig = {
+                sheetsWebhookUrl: (data && data.sheetsWebhookUrl) ? String(data.sheetsWebhookUrl).trim() : ""
+            };
+            updateLoggingHint();
+            return orderLoggingConfig;
+        }).catch(function () {
+            orderLoggingConfig = { sheetsWebhookUrl: "" };
+            updateLoggingHint();
+            return orderLoggingConfig;
+        });
+    }
+
+    function updateLoggingHint() {
+        var hint = document.getElementById("order-logging-hint");
+        if (!hint) { return; }
+        var base =
+            "Log order copies the summary and can append a row to Stardust’s order spreadsheet when configured. " +
+            "Email and WhatsApp open your apps with the text filled in. Stardust confirms stock and timing before printing.";
+        if (!orderLoggingConfig.sheetsWebhookUrl) {
+            hint.textContent =
+                base + " Spreadsheet logging is off until a Google Sheets web app URL is set in order-logging.json (see print-shop-order-sheet-setup in Project docs).";
+        } else {
+            hint.textContent = base;
+        }
     }
 
     function loadPreprintStock() {
@@ -178,8 +210,117 @@
             fil: fil,
             qty: qty,
             name: name,
-            contact: contact
+            contact: contact,
+            notes: notes,
+            supports: supports,
+            modelUrl: modelUrl
         };
+    }
+
+    function validateOrder(summary) {
+        if (!summary) {
+            return "Choose a model and filament first.";
+        }
+        if (!summary.name || !summary.contact) {
+            return "Add your name and contact so Stardust can reply.";
+        }
+        if (summary.model.needsUrl && !summary.modelUrl) {
+            return "Paste the MakerWorld link for that catalog model.";
+        }
+        return null;
+    }
+
+    function buildOrderPayload(summary) {
+        var modelUrl = summary.modelUrl;
+        if (!modelUrl && summary.model.makerworldUrl) {
+            modelUrl = summary.model.makerworldUrl;
+        }
+        var preprintNote = "";
+        if (summary.fil.preprintStock) {
+            preprintNote =
+                "up to " + summary.fil.preprintStock + " ready in this color (first come, first served)";
+        }
+        return {
+            timestamp: new Date().toISOString(),
+            name: summary.name,
+            contact: summary.contact,
+            model: summary.model.label,
+            designer: summary.model.designer,
+            filament: summary.fil.material + " \u2014 " + summary.fil.color,
+            qty: summary.qty,
+            total: formatMoney(summary.price.total),
+            supports: summary.supports ? "yes" : "no",
+            notes: summary.notes || "",
+            modelUrl: modelUrl || "",
+            fulfillment: "pickup only (no delivery)",
+            preprintNote: preprintNote,
+            sourcePage: SOURCE_PAGE
+        };
+    }
+
+    function setSheetToast(msg, isError) {
+        var el = document.getElementById("order-sheet-toast");
+        if (!el) { return; }
+        el.textContent = msg || "";
+        el.classList.remove("order-sheet-toast--ok", "order-sheet-toast--err");
+        if (!msg) { return; }
+        el.classList.add(isError ? "order-sheet-toast--err" : "order-sheet-toast--ok");
+    }
+
+    function logOrderToSheet(payload) {
+        var url = orderLoggingConfig.sheetsWebhookUrl;
+        if (!url) {
+            return Promise.resolve({ skipped: true });
+        }
+        return fetch(url, {
+            method: "POST",
+            body: JSON.stringify(payload)
+        }).then(function (res) {
+            return res.text().then(function (text) {
+                var data;
+                try {
+                    data = text ? JSON.parse(text) : {};
+                } catch (parseErr) {
+                    data = {};
+                }
+                if (!res.ok || data.ok === false) {
+                    throw new Error(data.error || "HTTP " + res.status);
+                }
+                return { ok: true };
+            });
+        });
+    }
+
+    function copyOrderSummary(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+        }
+        return Promise.reject(new Error("clipboard unavailable"));
+    }
+
+    function runLogOrder() {
+        var summary = buildSummary();
+        var err = validateOrder(summary);
+        if (err) {
+            setStatus(err);
+            setSheetToast("");
+            return;
+        }
+        setSheetToast("");
+        copyOrderSummary(summary.text).then(function () {
+            setStatus("Order summary copied — email or WhatsApp if you like.");
+        }).catch(function () {
+            setStatus("Summary not copied — use Email or WhatsApp buttons.");
+        });
+        logOrderToSheet(buildOrderPayload(summary)).then(function (result) {
+            if (result.skipped) { return; }
+            setSheetToast("Order logged to spreadsheet.");
+        }).catch(function (sheetErr) {
+            setSheetToast(
+                "Could not log to spreadsheet (" + (sheetErr.message || "network error") + "). Copy/email still work.",
+                true
+            );
+        });
     }
 
     function refreshPricing() {
@@ -327,6 +468,7 @@
     }
 
     function initLicensedOrderForm() {
+        loadOrderLoggingConfig();
         loadModels().then(function () {
             buildModelPicker();
 
@@ -351,30 +493,7 @@
                 updateMailLinks();
             });
 
-            document.getElementById("order-copy-btn").addEventListener("click", function () {
-                var summary = buildSummary();
-                if (!summary) {
-                    setStatus("Choose a model and filament first.");
-                    return;
-                }
-                if (!summary.name || !summary.contact) {
-                    setStatus("Add your name and contact so Stardust can reply.");
-                    return;
-                }
-                if (summary.model.needsUrl && !document.getElementById("order-model-url").value.trim()) {
-                    setStatus("Paste the MakerWorld link for that catalog model.");
-                    return;
-                }
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(summary.text).then(function () {
-                        setStatus("Order summary copied — paste into WhatsApp or email.");
-                    }).catch(function () {
-                        setStatus("Could not copy automatically; use Email or WhatsApp buttons.");
-                    });
-                } else {
-                    setStatus("Copy not supported here — use Email or WhatsApp buttons.");
-                }
-            });
+            document.getElementById("order-log-btn").addEventListener("click", runLogOrder);
 
             document.getElementById("order-email-btn").addEventListener("click", function (e) {
                 var summary = buildSummary();
