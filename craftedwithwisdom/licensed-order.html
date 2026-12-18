@@ -302,10 +302,12 @@
             <label for="order-qty">Quantity</label>
             <input type="number" id="order-qty" name="qty" min="1" max="99" value="1" required>
 
-            <label class="checkbox-row" for="order-supports">
-                <input type="checkbox" id="order-supports" name="supportRemoval">
-                <span>Add support removal and cleanup (+$3 per order)</span>
-            </label>
+            <div id="order-supports-wrap" hidden>
+                <label class="checkbox-row" for="order-supports">
+                    <input type="checkbox" id="order-supports" name="supportRemoval">
+                    <span>Add support removal and cleanup (+$3 per order)</span>
+                </label>
+            </div>
 
             <label for="order-notes">Notes <span class="field-hint">(optional)</span></label>
             <textarea id="order-notes" name="notes" placeholder="When you’d like to pick up, second color for dual prints, etc."></textarea>

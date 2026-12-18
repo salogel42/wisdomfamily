@@ -8,6 +8,31 @@
     var materialsItems = null;
     var preprintStockRows = null;
     var orderLoggingConfig = { sheetsWebhookUrl: "" };
+    var PREVIEW_CACHE_BUST = "?v=2";
+
+    function supportsOfferedForModel(model) {
+        return !!(model && !model.printInPlace);
+    }
+
+    function readSupportsChoice(model) {
+        if (!supportsOfferedForModel(model)) {
+            return false;
+        }
+        var el = document.getElementById("order-supports");
+        return el ? el.checked : false;
+    }
+
+    function toggleSupportsWrap() {
+        var model = selectedModel();
+        var wrap = document.getElementById("order-supports-wrap");
+        var cb = document.getElementById("order-supports");
+        if (!wrap || !cb) { return; }
+        var show = supportsOfferedForModel(model);
+        wrap.hidden = !show;
+        if (!show) {
+            cb.checked = false;
+        }
+    }
 
     function smallSpinnerSubtotal(qty, unitBase, addon) {
         if (qty <= 0) { return 0; }
@@ -167,7 +192,7 @@
         var contact = document.getElementById("order-contact").value.trim();
         var qty = parseInt(document.getElementById("order-qty").value, 10) || 1;
         var notes = document.getElementById("order-notes").value.trim();
-        var supports = document.getElementById("order-supports").checked;
+        var supports = readSupportsChoice(model);
         var modelUrl = document.getElementById("order-model-url").value.trim();
         if (!model || !fil) { return null; }
         var price = computePrice(model, qty, fil.addon, supports);
@@ -195,8 +220,14 @@
         }
         lines.push(
             "Filament: " + fil.material + " — " + fil.color,
-            "Quantity: " + qty,
-            "Support removal: " + (supports ? "yes (+$" + SUPPORTS_FEE + ")" : "no"),
+            "Quantity: " + qty
+        );
+        if (supportsOfferedForModel(model)) {
+            lines.push(
+                "Support removal: " + (supports ? "yes (+$" + SUPPORTS_FEE + ")" : "no")
+            );
+        }
+        lines.push(
             "Estimated total: " + formatMoney(price.total) + " (" + price.detail + ")",
             "",
             "Notes: " + (notes || "(none)"),
@@ -327,7 +358,7 @@
         var model = selectedModel();
         var fil = selectedFilament();
         var qty = parseInt(document.getElementById("order-qty").value, 10) || 1;
-        var supports = document.getElementById("order-supports").checked;
+        var supports = readSupportsChoice(model);
         var totalEl = document.getElementById("order-total-display");
         var breakdownEl = document.getElementById("order-price-breakdown");
         if (!model || !fil) {
@@ -380,7 +411,7 @@
             mwLink.setAttribute("aria-label", m.label + " — open on MakerWorld");
 
             var img = document.createElement("img");
-            img.src = m.image;
+            img.src = m.image + PREVIEW_CACHE_BUST;
             img.alt = m.imageAlt || m.label;
             img.width = 320;
             img.height = 240;
@@ -406,6 +437,7 @@
         if (sel && id) { sel.value = id; }
         refreshFilamentDropdown();
         toggleModelUrl();
+        toggleSupportsWrap();
         refreshPricing();
         updateMailLinks();
     }
@@ -471,6 +503,7 @@
         loadOrderLoggingConfig();
         loadModels().then(function () {
             buildModelPicker();
+            toggleSupportsWrap();
 
             document.getElementById("model-picker-grid").addEventListener("change", function (e) {
                 if (e.target && e.target.name === "order-model-choice") {
