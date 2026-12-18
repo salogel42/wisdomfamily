@@ -2,55 +2,7 @@
 (function (global) {
     "use strict";
 
-    var MODELS = [
-        {
-            id: "hm-small",
-            label: "Horseman spinner — small (~50 g)",
-            designer: "horseman3000",
-            base: 5,
-            bundle: "small",
-            image: "images/models/horseman-spinner-small.webp",
-            imageAlt: "Small horseman spinners with star-shaped heads in iridescent purple and blue filament",
-            pickerClass: "model-thumb--hm-small"
-        },
-        {
-            id: "hm-medium",
-            label: "Horseman spinner — medium long-stick (~115 g)",
-            designer: "horseman3000",
-            base: 9,
-            image: "images/models/horseman-spinner-medium.webp",
-            imageAlt: "Taller horseman spinner on a long handle, iridescent silk filament",
-            pickerClass: "model-thumb--hm-medium"
-        },
-        {
-            id: "star-small",
-            label: "Star spinner — small (~50 g)",
-            designer: "horseman3000",
-            base: 5,
-            bundle: "small",
-            image: "images/models/star-spinner-small.webp",
-            imageAlt: "Articulated star spinner fidget in purple and blue silk filament"
-        },
-        {
-            id: "toddy-catalog",
-            label: "Toddy\u2019s Trinkets \u2014 catalog model (listed price from $8)",
-            designer: "Toddy\u2019s Trinkets",
-            base: 8,
-            needsUrl: true,
-            image: "images/models/toddys-catalog-example.webp",
-            imageAlt: "Example Toddy\u2019s Trinkets print: multicolor turkey figurine"
-        },
-        {
-            id: "hm-catalog",
-            label: "horseman3000 \u2014 catalog model (listed price from $8)",
-            designer: "horseman3000",
-            base: 8,
-            needsUrl: true,
-            image: "images/models/horseman-catalog-example.webp",
-            imageAlt: "Example horseman3000 prints: iridescent dragon-scale planters"
-        }
-    ];
-
+    var MODELS = [];
     var SUPPORTS_FEE = 3;
     var SOURCE_PAGE = "wisdomfamily.org/craftedwithwisdom/licensed-order.html";
     var materialsItems = null;
@@ -124,6 +76,16 @@
         };
     }
 
+    function loadModels() {
+        return fetch("models.json").then(function (res) {
+            if (!res.ok) { throw new Error("HTTP " + res.status); }
+            return res.json();
+        }).then(function (data) {
+            MODELS = data.items || [];
+            return MODELS;
+        });
+    }
+
     function loadPreprintStock() {
         return fetch("preprint-stock.json").then(function (res) {
             if (!res.ok) { throw new Error("HTTP " + res.status); }
@@ -188,6 +150,11 @@
         ];
         if (model.needsUrl && modelUrl) {
             lines.push("MakerWorld link: " + modelUrl);
+        } else if (model.makerworldUrl) {
+            lines.push("MakerWorld listing: " + model.makerworldUrl);
+            if (model.makerworldNote) {
+                lines.push("Note: " + model.makerworldNote);
+            }
         }
         if (fil.preprintStock) {
             lines.push(
@@ -241,16 +208,20 @@
         var sel = document.getElementById("order-model");
         if (!grid || !sel) { return; }
 
-        MODELS.forEach(function (m, index) {
+        grid.innerHTML = "";
+        while (sel.options.length > 1) {
+            sel.remove(1);
+        }
+
+        MODELS.forEach(function (m) {
             var opt = document.createElement("option");
             opt.value = m.id;
             opt.textContent = m.label;
             sel.appendChild(opt);
 
             var id = "order-model-" + m.id;
-            var label = document.createElement("label");
-            label.className = "model-picker-card" + (m.pickerClass ? " " + m.pickerClass : "");
-            label.setAttribute("for", id);
+            var card = document.createElement("div");
+            card.className = "model-picker-card";
 
             var input = document.createElement("input");
             input.type = "radio";
@@ -259,8 +230,13 @@
             input.value = m.id;
             input.required = true;
 
-            var figure = document.createElement("span");
-            figure.className = "model-picker-figure";
+            var mwLink = document.createElement("a");
+            mwLink.className = "model-picker-figure";
+            mwLink.href = m.makerworldUrl || "#";
+            mwLink.target = "_blank";
+            mwLink.rel = "noopener noreferrer";
+            mwLink.title = "Open on MakerWorld";
+            mwLink.setAttribute("aria-label", m.label + " — open on MakerWorld");
 
             var img = document.createElement("img");
             img.src = m.image;
@@ -270,15 +246,16 @@
             img.loading = "lazy";
             img.decoding = "async";
 
-            var caption = document.createElement("span");
+            var caption = document.createElement("label");
             caption.className = "model-picker-label";
+            caption.setAttribute("for", id);
             caption.textContent = m.label;
 
-            figure.appendChild(img);
-            label.appendChild(input);
-            label.appendChild(figure);
-            label.appendChild(caption);
-            grid.appendChild(label);
+            mwLink.appendChild(img);
+            card.appendChild(input);
+            card.appendChild(mwLink);
+            card.appendChild(caption);
+            grid.appendChild(card);
         });
     }
 
@@ -350,67 +327,72 @@
     }
 
     function initLicensedOrderForm() {
-        buildModelPicker();
+        loadModels().then(function () {
+            buildModelPicker();
 
-        document.getElementById("model-picker-grid").addEventListener("change", function (e) {
-            if (e.target && e.target.name === "order-model-choice") {
-                syncModelFromPicker();
-            }
-        });
+            document.getElementById("model-picker-grid").addEventListener("change", function (e) {
+                if (e.target && e.target.name === "order-model-choice") {
+                    syncModelFromPicker();
+                }
+            });
 
-        document.getElementById("order-filament").addEventListener("change", function () {
-            refreshPricing();
-            updateMailLinks();
-        });
-        ["order-qty", "order-name", "order-contact", "order-notes", "order-model-url"].forEach(function (id) {
-            document.getElementById(id).addEventListener("input", function () {
+            document.getElementById("order-filament").addEventListener("change", function () {
                 refreshPricing();
                 updateMailLinks();
             });
-        });
-        document.getElementById("order-supports").addEventListener("change", function () {
-            refreshPricing();
-            updateMailLinks();
-        });
-
-        document.getElementById("order-copy-btn").addEventListener("click", function () {
-            var summary = buildSummary();
-            if (!summary) {
-                setStatus("Choose a model and filament first.");
-                return;
-            }
-            if (!summary.name || !summary.contact) {
-                setStatus("Add your name and contact so Stardust can reply.");
-                return;
-            }
-            if (summary.model.needsUrl && !document.getElementById("order-model-url").value.trim()) {
-                setStatus("Paste the MakerWorld link for that catalog model.");
-                return;
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(summary.text).then(function () {
-                    setStatus("Order summary copied — paste into WhatsApp or email.");
-                }).catch(function () {
-                    setStatus("Could not copy automatically; use Email or WhatsApp buttons.");
+            ["order-qty", "order-name", "order-contact", "order-notes", "order-model-url"].forEach(function (id) {
+                document.getElementById(id).addEventListener("input", function () {
+                    refreshPricing();
+                    updateMailLinks();
                 });
-            } else {
-                setStatus("Copy not supported here — use Email or WhatsApp buttons.");
-            }
-        });
+            });
+            document.getElementById("order-supports").addEventListener("change", function () {
+                refreshPricing();
+                updateMailLinks();
+            });
 
-        document.getElementById("order-email-btn").addEventListener("click", function (e) {
-            var summary = buildSummary();
-            if (!summary || !summary.name || !summary.contact) {
-                e.preventDefault();
-                setStatus("Fill in name, contact, model, and filament first.");
-            }
-        });
+            document.getElementById("order-copy-btn").addEventListener("click", function () {
+                var summary = buildSummary();
+                if (!summary) {
+                    setStatus("Choose a model and filament first.");
+                    return;
+                }
+                if (!summary.name || !summary.contact) {
+                    setStatus("Add your name and contact so Stardust can reply.");
+                    return;
+                }
+                if (summary.model.needsUrl && !document.getElementById("order-model-url").value.trim()) {
+                    setStatus("Paste the MakerWorld link for that catalog model.");
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(summary.text).then(function () {
+                        setStatus("Order summary copied — paste into WhatsApp or email.");
+                    }).catch(function () {
+                        setStatus("Could not copy automatically; use Email or WhatsApp buttons.");
+                    });
+                } else {
+                    setStatus("Copy not supported here — use Email or WhatsApp buttons.");
+                }
+            });
 
-        populateFilaments();
+            document.getElementById("order-email-btn").addEventListener("click", function (e) {
+                var summary = buildSummary();
+                if (!summary || !summary.name || !summary.contact) {
+                    e.preventDefault();
+                    setStatus("Fill in name, contact, model, and filament first.");
+                }
+            });
+
+            populateFilaments();
+        }).catch(function () {
+            setStatus("Could not load model list — refresh the page.");
+        });
     }
 
     global.LicensedOrder = {
-        MODELS: MODELS,
+        get MODELS() { return MODELS; },
+        loadModels: loadModels,
         init: initLicensedOrderForm
     };
 })(typeof window !== "undefined" ? window : this);

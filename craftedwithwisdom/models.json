@@ -1,0 +1,60 @@
+{
+  "_comment": "Licensed order form models. imageSource is the MakerWorld CDN URL used for the cached preview in images/models/.",
+  "items": [
+    {
+      "id": "hm-small",
+      "label": "Horseman spinner — small (~50 g)",
+      "designer": "horseman3000",
+      "base": 5,
+      "bundle": "small",
+      "makerworldUrl": "https://makerworld.com/en/models/2279719-spinny-collapsable-star-fidget-print-in-place",
+      "image": "images/models/horseman-spinner-small.webp",
+      "imageSource": "https://makerworld.bblmw.com/makerworld/model/USb2588298751196/design/a7863c3fbf73ab75.gif",
+      "imageAlt": "SPINNY collapsable star fidget (small) — spins down the handle when flipped, preview from MakerWorld"
+    },
+    {
+      "id": "hm-medium",
+      "label": "Horseman spinner — medium long-stick (~115 g)",
+      "designer": "horseman3000",
+      "base": 9,
+      "makerworldUrl": "https://makerworld.com/en/models/2279719-spinny-collapsable-star-fidget-print-in-place",
+      "makerworldNote": "Order the BIG print profile on this listing (e.g. BIG 2 Colors).",
+      "image": "images/models/horseman-spinner-medium.webp",
+      "imageSource": "https://makerworld.bblmw.com/makerworld/model/US2b7d75870ac66d/design/2025-11-11_146fa046f718c8.png",
+      "imageAlt": "Large collapsable star fidget on a long handle — interim MakerWorld preview (BIG size); listing is SPINNY on MakerWorld"
+    },
+    {
+      "id": "star-small",
+      "label": "Star spinner — small (~50 g)",
+      "designer": "horseman3000",
+      "base": 5,
+      "bundle": "small",
+      "makerworldUrl": "https://makerworld.com/en/models/1735329-sensory-fidget-star-with-handle-print-in-place",
+      "image": "images/models/star-spinner-small.webp",
+      "imageSource": "https://makerworld.bblmw.com/makerworld/model/USd0618ac8a05fe/design/2025-08-26_e24b03f6ebc66.jpg",
+      "imageAlt": "Sensory collapsable star fidget with handle — preview from MakerWorld"
+    },
+    {
+      "id": "toddy-catalog",
+      "label": "Toddy\u2019s Trinkets \u2014 catalog model (listed price from $8)",
+      "designer": "Toddy\u2019s Trinkets",
+      "base": 8,
+      "needsUrl": true,
+      "makerworldUrl": "https://makerworld.com/en/@ToddysTrinkets",
+      "image": "images/models/toddys-catalog-example.webp",
+      "imageSource": "https://makerworld.bblmw.com/makerworld/model/US2f31f334c37451/design/2025-11-15_d06d44f5baf4f.gif",
+      "imageAlt": "Example Toddy\u2019s Trinkets model — Dahlia fidget flower spinner (browse the profile for other catalog picks)"
+    },
+    {
+      "id": "hm-catalog",
+      "label": "horseman3000 \u2014 catalog model (listed price from $8)",
+      "designer": "horseman3000",
+      "base": 8,
+      "needsUrl": true,
+      "makerworldUrl": "https://makerworld.com/en/@horseman3000",
+      "image": "images/models/horseman-catalog-example.webp",
+      "imageSource": "https://makerworld.bblmw.com/makerworld/model/USfcfd361fb44129/design/2025-07-11_9a1d603929586.gif",
+      "imageAlt": "Example horseman3000 model — Flexi Corn Cob Mini fidget (browse the profile for other catalog picks)"
+    }
+  ]
+}

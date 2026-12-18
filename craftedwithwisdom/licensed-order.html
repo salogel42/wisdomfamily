@@ -176,7 +176,6 @@
             border: 2px solid #c5d8f0;
             border-radius: 8px;
             padding: 8px;
-            cursor: pointer;
             background: #fafcff;
             transition: border-color 0.15s, box-shadow 0.15s;
         }
@@ -199,13 +198,17 @@
             box-shadow: 0 0 0 1px #2d4a6f;
             background: #e8f0fa;
         }
-        .model-picker-figure {
+        a.model-picker-figure {
             display: block;
             aspect-ratio: 4 / 3;
             overflow: hidden;
             border-radius: 6px;
             background: #e8ecef;
             margin-bottom: 8px;
+            text-decoration: none;
+        }
+        a.model-picker-figure:hover img {
+            opacity: 0.92;
         }
         .model-picker-figure img {
             width: 100%;
@@ -214,18 +217,13 @@
             object-position: center;
             display: block;
         }
-        .model-thumb--hm-small .model-picker-figure img {
-            object-position: 62% 78%;
-        }
-        .model-thumb--hm-medium .model-picker-figure img {
-            object-position: 36% 38%;
-        }
         .model-picker-label {
             font-size: 0.82rem;
             line-height: 1.35;
             color: #333;
             font-weight: normal;
             text-align: center;
+            cursor: pointer;
         }
         .model-select-fallback {
             position: absolute;
@@ -254,7 +252,7 @@
     <p style="text-align: center;"><em>Fixed list prices for models Stardust can sell from <strong>horseman3000</strong> and <strong>Toddy’s Trinkets</strong>.</em></p>
 
     <div class="section">
-        <p>Pick a model below (photos are examples — your color comes from <a href="materials.html">filament on hand</a>). Totals update as you choose; copy or send the summary when you are ready. <strong>Pickup only</strong> for now — no delivery.</p>
+        <p>Pick a model below (photos link to MakerWorld listings — your color comes from <a href="materials.html">filament on hand</a>). Tap a photo to open the listing; click the name to select. Totals update as you choose; copy or send the summary when you are ready. <strong>Pickup only</strong> for now — no delivery.</p>
 
         <form class="order-form" id="licensed-order-form" action="#" method="get" novalidate>
             <label for="order-name">Your name</label>
@@ -269,7 +267,7 @@
                 <select id="order-model" name="model" class="model-select-fallback" required aria-hidden="true" tabindex="-1">
                     <option value="">Choose a model…</option>
                 </select>
-                <p class="field-hint">Catalog options need a MakerWorld link — other picks use the names above.</p>
+                <p class="field-hint">Catalog options need the exact MakerWorld model URL in the field below. Fixed-price spinners link to their listings when you tap the photo.</p>
             </fieldset>
 
             <div id="model-url-wrap" hidden>
