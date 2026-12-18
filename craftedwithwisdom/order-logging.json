@@ -1,4 +1,4 @@
 {
-  "sheetsWebhookUrl": "",
+  "sheetsWebhookUrl": "https://script.google.com/macros/s/AKfycbwTqUTytU6nLG-TvSfq0jqYfFoP7D3hQCsnLmNcIkkJThD8xdob9F-QzZq_iADgesBD/exec",
   "_comment": "After deploying the Google Apps Script web app (see Project docs/print-shop-order-sheet-setup.md), paste the Web app URL here. It will be public in the repo and on Neocities — acceptable for a low-volume shop; rotate by redeploying if abused."
 }
