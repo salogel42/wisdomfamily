@@ -6,6 +6,8 @@ Redirect 301 /lfl /littlefreelibrary/
 Redirect 301 /lfl/ /littlefreelibrary/
 Redirect 301 /LFL /littlefreelibrary/
 Redirect 301 /LFL/ /littlefreelibrary/
+Redirect 301 /LITTLEFREELIBRARY /littlefreelibrary/
+Redirect 301 /LITTLEFREELIBRARY/ /littlefreelibrary/
 Redirect 301 /pe /littlefreelibrary/plantexchange/
 Redirect 301 /pe/ /littlefreelibrary/plantexchange/
 Redirect 301 /PE /littlefreelibrary/plantexchange/
