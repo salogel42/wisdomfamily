@@ -10,6 +10,9 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          # Don't write the GitHub token into .git/config
+          persist-credentials: false
 
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.9.0
@@ -20,4 +23,8 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
-          rsync -avz --delete ./ ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }}:wisdomfamily.org/
+          # Keep repository internals off the public site; --delete-excluded also
+          # removes copies that earlier deploys already uploaded.
+          rsync -avz --delete --delete-excluded \
+            --exclude='/.git' --exclude='/.github' --exclude='/README.md' \
+            ./ ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }}:wisdomfamily.org/
