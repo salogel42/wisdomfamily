@@ -104,6 +104,11 @@
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
             gap: 10px;
         }
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
         .gallery-cell {
             position: relative;
             aspect-ratio: 1;
