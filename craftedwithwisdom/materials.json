@@ -261,6 +261,15 @@
     "notes": "GIANTARM, 1 kg spool"
   },
   {
+    "material": "Silk PLA",
+    "color": "Light Brown (prints copper)",
+    "image": "images/filaments/silk-light-brown-copper.webp",
+    "imageAlt": "Close-up of a print in Light Brown silk PLA, which looks copper",
+    "link": "https://www.amazon.com/dp/B0F1FSYR61",
+    "linkText": "Amazon listing",
+    "notes": "1 kg spool"
+  },
+  {
     "material": "Silk PLA dual",
     "color": "Red / Green",
     "image": "images/filaments/amazon-aicopyto-dual-red-green.webp",
